@@ -1,0 +1,49 @@
+#!/bin/sh
+# backup-private: back up the private line as one encrypted git bundle.
+#   bin/backup-private
+# Bundles refs/heads/private (which contains main), encrypts it with gpg --symmetric
+# (you type the passphrase; keep it in a password manager), and force-pushes it as the
+# only commit of a private backup repository, so that repository holds just the latest
+# snapshot. The bundle itself carries the full history. No plaintext touches the disk:
+# git writes the bundle straight into gpg. Restore: docs/privacy-workflow.md.
+# BACKUP_REMOTE overrides the target repository.
+set -eu
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+remote=${BACKUP_REMOTE:-https://github.com/UncleCJ/angeltech-private.git}
+work=${XDG_STATE_HOME:-$HOME/.local/state}/angeltech-backup
+file=angeltech-private.bundle.gpg
+
+export_refs() {
+    # jj snapshots the working copy and exports bookmarks as git branches.
+    jj -R "$root" status >/dev/null
+    git -C "$root" rev-parse --verify -q refs/heads/private >/dev/null || {
+        echo "backup-private: no private bookmark" >&2
+        exit 1
+    }
+}
+
+encrypt_bundle() {
+    # gpg's stdin is the bundle, so tell its agent which terminal to ask the passphrase on.
+    GPG_TTY=$(tty)
+    export GPG_TTY
+    gpg-connect-agent updatestartuptty /bye >/dev/null
+    rm -rf "$work"
+    mkdir -p "$work"
+    chmod 700 "$work"
+    git -C "$root" bundle create -q - refs/heads/private |
+        gpg --symmetric --cipher-algo AES256 --output "$work/$file"
+}
+
+push_snapshot() {
+    git -C "$work" init -q -b main
+    git -C "$work" add "$file"
+    git -C "$work" -c user.name=backup -c user.email=backup@localhost \
+        commit -q -m "Encrypted backup of the private line, $(date +%F)"
+    git -C "$work" push -q --force "$remote" main
+}
+
+export_refs
+encrypt_bundle
+push_snapshot
+echo "backup-private: pushed $(du -h "$work/$file" | cut -f1) to $remote"

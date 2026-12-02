@@ -27,4 +27,5 @@ this repository holds what is specific to the work here.
 | `private/notes/` | Private: philosophy and other running notes, one topic per file |
 | `docs/` | Public: privacy workflow, roadmap |
 | `bin/dotfiles-news` | Prints dotfiles commits since the last session (run at session start) |
+| `bin/backup-private` | Backs up the private line as an encrypted bundle (see docs/privacy-workflow.md) |
 | `hooks/pre-push` | Guard against pushing private commits with git |

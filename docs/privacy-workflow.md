@@ -19,8 +19,25 @@ main      public commits: README, CLAUDE.md, docs/, hooks/, tools
   - git: `git config core.hooksPath hooks` (runs `hooks/pre-push`; jj does not run it)
 
 The public remote is `origin`, https://github.com/UncleCJ/angeltech (public line only).
-The `private` commit is history, not a backup: it never leaves this computer (backup is
-on the roadmap).
+The `private` commit itself is never pushed; its backup leaves only encrypted (below).
+
+## Backup and restore
+
+`bin/backup-private` bundles the private line (`git bundle`, full history), encrypts it with
+`gpg --symmetric` (passphrase kept in a password manager), and force-pushes the one file
+as the single commit of a private backup repository, `UncleCJ/angeltech-private`. The
+server only ever sees ciphertext. Run it now and then, after a session worth keeping.
+
+To restore:
+
+```bash
+git clone https://github.com/UncleCJ/angeltech-private.git backup
+gpg -d backup/angeltech-private.bundle.gpg > angeltech.bundle
+git clone -b private angeltech.bundle angeltech
+cd angeltech && jj git init --colocate && git branch main private~1
+```
+
+Then set the two guards above and add the public remote again.
 
 ## Daily use (jj, colocated)
 
