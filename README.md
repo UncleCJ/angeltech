@@ -26,4 +26,5 @@ this repository holds what is specific to the work here.
 | `private/idioms.md` | Private: familiar idioms, shared shorthand with agreed meanings (always loaded) |
 | `private/notes/` | Private: philosophy and other running notes, one topic per file |
 | `docs/` | Public: privacy workflow, roadmap |
+| `bin/dotfiles-news` | Prints dotfiles commits since the last session (run at session start) |
 | `hooks/pre-push` | Guard against pushing private commits with git |

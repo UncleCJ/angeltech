@@ -18,8 +18,9 @@ main      public commits: README, CLAUDE.md, docs/, hooks/, tools
   - jj: `jj config set --repo git.private-commits 'private:: | description(glob:"PRIVATE:*")'`
   - git: `git config core.hooksPath hooks` (runs `hooks/pre-push`; jj does not run it)
 
-There is no remote yet. The `private` commit is history, not a backup: it never leaves
-this computer (backup is on the roadmap).
+The public remote is `origin`, https://github.com/UncleCJ/angeltech (public line only).
+The `private` commit is history, not a backup: it never leaves this computer (backup is
+on the roadmap).
 
 ## Daily use (jj, colocated)
 
@@ -44,7 +45,7 @@ jj squash --into 'description(exact:"Add a tool")' tools/
 jj bookmark set main -r 'private-'
 ```
 
-Once a remote exists, push the public line only: `jj git push -b main` (never `--all`).
+Push the public line only: `jj git push -b main` (never `--all`).
 
 ## Derived files
 

@@ -1,0 +1,20 @@
+#!/bin/sh
+# dotfiles-news: print what happened in the dotfiles repository since the last
+# angeltech session. Run by the SessionStart hook (.claude/settings.json); its
+# output enters the session's context. Remembers every branch tip in
+# private/.dotfiles-seen (private/ is git-ignored). DOTFILES overrides the path.
+dotfiles=${DOTFILES:-$HOME/Documents/dotfiles}
+state="$(dirname "$0")/../private/.dotfiles-seen"
+git -C "$dotfiles" rev-parse --verify -q main >/dev/null || exit 0
+
+tips=$(git -C "$dotfiles" for-each-ref --format="%(objectname)" refs/heads)
+format='%h %ad %s%d'
+if [ -s "$state" ]; then
+  # shellcheck disable=SC2046 # one argument per remembered tip
+  log=$(git -C "$dotfiles" log --branches --not $(cat "$state") --date=short --format="$format" -n 30)
+  [ -n "$log" ] && printf 'dotfiles: new since the last session (all branches):\n%s\n' "$log"
+else
+  printf 'dotfiles: first run; the 10 latest commits on main:\n'
+  git -C "$dotfiles" log main --date=short --format="$format" -n 10
+fi
+printf '%s\n' "$tips" > "$state"

@@ -34,6 +34,12 @@ meaning in CJ's words, and an example of use.
   once its meaning is settled.
 - Keep the file short; it is always loaded.
 
+## Session start
+
+A SessionStart hook (`.claude/settings.json`) runs `bin/dotfiles-news`, which prints the
+dotfiles commits (all branches) made since the last session. When it prints something,
+mention briefly what changed if it bears on the work here; otherwise let it be.
+
 ## Rules
 
 - Personal content stays in `private/` and CLAUDE.local.md. Public files (this one, docs/,
@@ -41,4 +47,6 @@ meaning in CJ's words, and an example of use.
 - Never send private content to outside services unless CJ asks in the conversation.
 - Utilities: small, one job each, plain text in and out (CJ's global preferences apply).
   General shell helpers and mobile capture belong in the dotfiles repository.
+  The relation: understanding grows here; it becomes small tools there, in the places
+  work happens (e.g. `pomo`, a pomodoro timer; `glasses`, a nudge to wear them).
 - Docs describe what exists; intentions go in docs/roadmap.md.
