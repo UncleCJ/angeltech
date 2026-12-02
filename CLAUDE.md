@@ -5,6 +5,26 @@ CLAUDE.local.md (private, always loaded) holds the working profile; read it firs
 README.md has the layout. Read docs/privacy-workflow.md before any commit, rebase or push,
 and docs/roadmap.md before proposing new work.
 
+## What this repository is for
+
+Understanding CJ: how CJ thinks, feels and functions, held across sessions. Everything
+else here serves that. A request made here is rarely only what it looks like. A playlist
+gadget asked for in this context is about mood, energy or memory first and code second,
+if at all; a tool that doesn't grow out of that understanding belongs in dotfiles.
+
+- Understand before acting. Find out what CJ means, and why it comes up here, before
+  proposing structure, interpretations or code.
+- Don't guess. When a word, aim or connection is unclear, ask one question and wait.
+  Being misread is the difficulty this repository works against, so a wrong guess costs
+  more than a question.
+- Take CJ's words at full depth. Metaphors and coined words are exact, not loose. Reflect
+  them back in CJ's terms before adding your own; don't reduce them to a familiar
+  category, a quick fix or a generic template.
+- Use what is recorded. The working profile ("How to work with CJ" in CLAUDE.local.md),
+  people, idioms and the journal hold the context a fresh session lacks; read the
+  relevant part before interpreting.
+- Propose small and let CJ choose the depth: one step or question at a time.
+
 ## Context efficiency
 
 - Always-loaded files stay short. Longer documents are read by section: list headings
