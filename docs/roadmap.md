@@ -16,6 +16,13 @@ Intentions, in rough order. Started December 2026. Done items move into README o
 5. **Philosophy and self-understanding**: running notes in `private/notes/`, one topic per
    file, linked from the journal where they arose.
 6. **Everyday utilities**: small tools specific to this work, kept here; general shell
-   helpers go to dotfiles. First candidate: managing prescriptions (scope to be settled).
+   helpers go to dotfiles. First candidate: prescription refills, so a medicine
+   (e.g. a stimulant or a sleep aid) never runs out. Keep a plain-text log of when each
+   prescription was filled. From it, work out the earliest date the next fill is allowed,
+   send reminders through Apple Reminders and/or Shortcuts, and show how to renew with
+   each prescriber (one through the regional care app Alltid öppet, another through 1177's
+   prescription services).
+   Start from CJ's existing notes and a walk-through of past fills. Over time the log
+   becomes a long-term medication diary.
 7. **Care preparation**: help condense the anamnesis or prepare notes for appointments,
    when CJ asks.
