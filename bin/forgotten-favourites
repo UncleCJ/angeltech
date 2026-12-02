@@ -1,0 +1,51 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""List tracks once played often and not played for years, from a lastfm-export TSV.
+
+    forgotten-favourites SCROBBLES.tsv [--before YEAR] [--since YEAR] [--min PLAYS]
+
+A track qualifies with at least --min plays (default 10) before --before (default 2013)
+and none from --since (default 2019) on. Output: TSV of artist, track, plays, most played
+first. Matching ignores case.
+"""
+
+import argparse
+import csv
+import sys
+from collections import Counter
+
+
+def main() -> None:
+    args = parse_args()
+    then, recent, names = Counter(), set(), {}
+    with open(args.scrobbles, newline="") as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            key = (row["artist"].casefold(), row["track"].casefold())
+            year = int(row["utc"][:4])
+            if year < args.before:
+                then[key] += 1
+                names.setdefault(key, (row["artist"], row["track"]))
+            elif year >= args.since:
+                recent.add(key)
+    out = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+    out.writerow(["artist", "track", "plays"])
+    for key, plays in then.most_common():
+        if plays < args.min:
+            break
+        if key not in recent:
+            out.writerow([*names[key], plays])
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("scrobbles")
+    parser.add_argument("--before", type=int, default=2013)
+    parser.add_argument("--since", type=int, default=2019)
+    parser.add_argument("--min", type=int, default=10)
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    main()

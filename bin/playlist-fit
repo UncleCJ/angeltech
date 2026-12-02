@@ -1,0 +1,45 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Pick a random run of tracks that fits a length, at most one per artist.
+
+    playlist-fit MINUTES < TRACKS.tsv > URIS
+
+TRACKS.tsv has a header with at least uri, duration_ms and artist (as `spotify resolve`
+prints). Prints the chosen URIs, one per line, and the total length on stderr.
+"""
+
+import csv
+import random
+import sys
+
+MIN_LENGTH = 90_000  # ms; skips skits, intros and fragments
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    target = float(sys.argv[1]) * 60_000
+    tracks = list(csv.DictReader(sys.stdin, delimiter="\t"))
+    random.shuffle(tracks)
+    chosen, artists, total = [], set(), 0
+    for track in tracks:
+        length = int(track["duration_ms"])
+        if (
+            length < MIN_LENGTH
+            or track["artist"].casefold() in artists
+            or total + length > target
+        ):
+            continue
+        chosen.append(track)
+        artists.add(track["artist"].casefold())
+        total += length
+    for track in chosen:
+        print(track["uri"])
+    names = ", ".join(f"{t['artist']} – {t['track']}" for t in chosen)
+    print(f"{total / 60_000:.1f} min: {names}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

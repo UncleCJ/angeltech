@@ -28,4 +28,8 @@ this repository holds what is specific to the work here.
 | `docs/` | Public: privacy workflow, roadmap |
 | `bin/dotfiles-news` | Prints dotfiles commits since the last session (run at session start) |
 | `bin/backup-private` | Backs up the private line as an encrypted bundle (see docs/privacy-workflow.md) |
+| `bin/lastfm-export` | Exports a last.fm user's scrobbles to TSV, resumably |
+| `bin/spotify` | Spotify Web API helper: login, export, remove, resolve, fill a playlist |
+| `bin/forgotten-favourites` | Lists tracks once played often and not for years, from the scrobbles |
+| `bin/playlist-fit` | Picks random tracks that fit a length, one per artist |
 | `hooks/pre-push` | Guard against pushing private commits with git |
