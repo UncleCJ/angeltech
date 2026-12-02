@@ -1,0 +1,29 @@
+# angeltech
+
+A personal workspace where Claude Code and I think together: reflection and diary,
+philosophy, and small everyday utilities. It is built to be context-efficient: little is
+loaded by default, and longer material is read a section at a time when a conversation
+needs it.
+
+The structure, conventions and tools are public. Everything personal lives in `private/`
+and one private commit that never leaves this computer
+([docs/privacy-workflow.md](docs/privacy-workflow.md)).
+
+Mobile capture and general shell helpers live in the dotfiles repository next to this one;
+this repository holds what is specific to the work here.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `CLAUDE.md` | How Claude works here (always loaded, kept short) |
+| `CLAUDE.local.md` | Private: a short working profile (always loaded) |
+| `private/health/` | Private: background documents, e.g. a care anamnesis (PDF + sectioned Markdown) |
+| `private/journal/YYYY/YYYY-MM-DD.md` | Private: diary, one file per day |
+| `private/people.md` | Private: who is who, one line each |
+| `private/reading.md` | Private: what CJ reads and quotes, by author and work |
+| `private/quotes.md` | Private: reinforcing quotes (source for the desktop wallpapers) |
+| `private/idioms.md` | Private: familiar idioms, shared shorthand with agreed meanings (always loaded) |
+| `private/notes/` | Private: philosophy and other running notes, one topic per file |
+| `docs/` | Public: privacy workflow, roadmap |
+| `hooks/pre-push` | Guard against pushing private commits with git |

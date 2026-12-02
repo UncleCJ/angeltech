@@ -1,0 +1,26 @@
+#!/bin/sh
+# Refuse to push private commits. Enable with: git config core.hooksPath hooks
+# A commit is private if its subject starts with "PRIVATE:" or it touches
+# private/ or CLAUDE.local.md. jj git push does not run git hooks; see
+# docs/privacy-workflow.md for jj's own guard.
+z=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$z" ] && continue
+  if [ "$remote_sha" = "$z" ]; then
+    range="$local_sha --not --remotes"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+  # shellcheck disable=SC2086 # range is two words on purpose
+  bad=$(git log --format='%h %s' $range | grep ' PRIVATE:')
+  # shellcheck disable=SC2086
+  files=$(git log --name-only --format= $range |
+          grep -E '^(private/|CLAUDE\.local\.md$)' | sort -u | head -5)
+  if [ -n "$bad$files" ]; then
+    echo "pre-push: refusing to push private content to $remote_ref" >&2
+    [ -n "$bad" ] && echo "$bad" >&2
+    [ -n "$files" ] && echo "$files" >&2
+    exit 1
+  fi
+done
+exit 0

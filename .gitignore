@@ -1,0 +1,10 @@
+# OS and caches
+.DS_Store
+__pycache__/
+.venv/
+
+# PRIVATE: tracked only in the one PRIVATE: commit, where these are
+# force-added (jj file track --include-ignored). Ignored here so a public
+# change cannot pick them up by accident. See docs/privacy-workflow.md.
+private/
+CLAUDE.local.md
