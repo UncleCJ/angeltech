@@ -26,3 +26,10 @@ Intentions, in rough order. Started December 2026. Done items move into README o
    becomes a long-term medication diary.
 7. **Care preparation**: help condense the anamnesis or prepare notes for appointments,
    when CJ asks.
+8. **Music and environment**: the music tools move to dotfiles (documented there); here, the
+   understanding behind them, with aggregate taste data made public (no minute-by-minute
+   history). Open threads: a break signal that works (music alone did not), shared music
+   for the cottage, the mp3 archive and CD rips, phone access to local files.
+9. **Activity awareness**: look at the activity data there is (terminal, as `glasses` does;
+   Mac and phone/tablet apps and browser; Health and Garmin) to notice long focus without
+   breaks. The watch suggests breaks on stress but misses two hours of focused typing.

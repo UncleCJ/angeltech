@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-03",
+  "about": "Aggregate music profile; see music.md. Playlist links stay fixed when regenerated.",
+  "playlists": [
+    {"name": "The divine we create", "for": "most meaningful", "url": "https://open.spotify.com/playlist/6dnNg2FshwVTtyQuTIn4A7"},
+    {"name": "Work mix", "for": "focused work, calm blocks", "url": "https://open.spotify.com/playlist/2sjtp53vae5QDooB7mvaLz"},
+    {"name": "Break", "for": "a few minutes of forgotten favourites", "url": "https://open.spotify.com/playlist/0hrqFJ2CRb4iqx88BU7PE0"},
+    {"name": "Calm afternoon", "for": "shared room, on shuffle", "url": "https://open.spotify.com/playlist/1pNhCrTFN3wBcHNjqvw5o2"},
+    {"name": "Estonia", "for": "Estonian favourites", "url": "https://open.spotify.com/playlist/2JUOcG3LNPl7pUOelfUpTI"},
+    {"name": "Sacreligious", "for": "fun mood music", "url": "https://open.spotify.com/playlist/6MZ75y6tNtboTicz2lDhRC"},
+    {"name": "Rebellious", "for": "fun mood music", "url": "https://open.spotify.com/playlist/3AKHXdmtnNQosSMSzq6js0"},
+    {"name": "Top artists", "for": "the old bulk playlist", "url": "https://open.spotify.com/playlist/4vCFQp1v7bigtjIwYwvhSf"}
+  ],
+  "top_artists": {
+    "2005-2006": ["Johnny Cash", "bob hund", "Nine Inch Nails", "Rammstein", "Pink Floyd", "Doris", "Svenska Akademien", "Nick Cave and the Bad Seeds", "Air", "R.E.M.", "Donovan", "Doktor Kosmos"],
+    "2007-2014": ["Depeche Mode", "Kent", "Doktor Kosmos", "Johnny Cash", "bob hund", "R.E.M.", "The Magnetic Fields", "Aphex Twin", "Snog", "The Magic Numbers", "Timbuktu", "Air"],
+    "2017-2026": ["Depeche Mode", "Johnny Cash", "Doktor Kosmos", "Kent", "R.E.M.", "The Magnetic Fields", "Timbuktu", "Nick Cave & the Bad Seeds", "Freddie Wadling", "Emil Jensen", "Air", "Rammstein"]
+  },
+  "banned_artists": ["Creedence Clearwater Revival", "John Fogerty"]
+}

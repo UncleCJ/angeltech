@@ -1,0 +1,62 @@
+# Music
+
+A public, aggregate picture of my listening: what I return to, the playlists I use and what
+for. Derived from about 111,000 last.fm scrobbles (2005–2026) and my Spotify playlists. The
+raw history stays private. Machine-readable twin: [music.json](music.json), for phone
+Shortcuts and other tools. Background: [environment.md](environment.md).
+
+## What I return to
+
+Top artists by scrobbles, per period:
+
+| Period | Artists |
+| --- | --- |
+| 2005–06 | Johnny Cash, bob hund, Nine Inch Nails, Rammstein, Pink Floyd, Doris, Svenska Akademien, Nick Cave and the Bad Seeds, Air, R.E.M., Donovan, Doktor Kosmos |
+| 2007–14 | Depeche Mode, Kent, Doktor Kosmos, Johnny Cash, bob hund, R.E.M., The Magnetic Fields, Aphex Twin, Snog, The Magic Numbers, Timbuktu, Air |
+| 2017–26 | Depeche Mode, Johnny Cash, Doktor Kosmos, Kent, R.E.M., The Magnetic Fields, Timbuktu, Nick Cave & the Bad Seeds, Freddie Wadling, Emil Jensen, Air, Rammstein |
+
+A stable core for almost twenty years (Cash, Depeche Mode, Doktor Kosmos, Kent, R.E.M.,
+The Magnetic Fields, Air), and few new names since about 2007: the reason for building
+discovery tools at all.
+
+## Strands
+
+Not categories, just threads that run through it:
+
+- **Words that carry:** songwriters and voices (Cash, Cohen, Cave, Wadling), puns and wordplay
+  (bob hund, Doktor Kosmos, Babian), audacious humour.
+- **Synth and industrial:** Depeche Mode, Snog, Covenant, Nine Inch Nails, Rammstein,
+  Welle:Erdball; retro computer music (C64, Amiga) for the geek cruise.
+- **Psychedelia and electronica:** Pink Floyd, The Doors, Donovan, Air, Aphex Twin, Shpongle.
+- **Languages:** Swedish above all; Estonian (five years there: Genialistid, Bonzo, Pastacas,
+  Metsatöll, Antonina), Finnish (Marko Haavisto & Poutahaukat, Eläkeläiset), German lyrics,
+  Danish, Portuguese.
+- **Work mode:** Satie, Jarrett's Köln Concert, Eno, Nils Frahm, ambient.
+- **Banned:** Creedence Clearwater Revival and John Fogerty, apart from three hits.
+
+## Playlists and what they are for
+
+| Playlist | For |
+| --- | --- |
+| The divine we create | The most meaningful songs |
+| Sacreligious, Rebellious | Fun mood music, mockery where it is deserved |
+| Work mix | ~90 minutes of calm blocks for focused work |
+| Break | A few minutes of forgotten favourites, regenerated each time |
+| Calm afternoon | Long, non-disruptive music for a shared room, on shuffle |
+| Estonia | Estonian favourites from 2007–2010 |
+| Top artists | The old bulk playlist, cleaned |
+
+Generated playlists keep their link when regenerated, so a printed QR code or a phone
+Shortcut never goes stale. Links are in [music.json](music.json).
+
+## On the phone
+
+A Shortcut can read this repository's `music.json` and offer the playlists as a menu:
+Get Contents of URL (the raw file on GitHub), Get Dictionary Value `playlists`, Choose from
+List by `name`, then Open URL with the chosen `url`.
+
+## Tools
+
+In this repository: `bin/lastfm-export` (scrobbles to TSV), `bin/spotify` (playlists: export,
+remove, resolve, fill), `bin/forgotten-favourites`, `bin/playlist-fit`. In dotfiles: `qr`,
+`musicfeed`. The music tools are planned to move to dotfiles ([roadmap](roadmap.md)).
