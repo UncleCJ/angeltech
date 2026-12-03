@@ -12,7 +12,8 @@
                                         (created, private, if missing); prints its link
 
 PLAYLIST is an ID or an open.spotify.com link. The client ID is read from
-~/.config/spotify/client-id; the token is kept in ~/.config/spotify/token.json. The
+~/.config/spotify/client-id; the token is kept in ~/.config/spotify/token.json
+(or $SPOTIFY_TOKEN_FILE). The
 Spotify app must list the redirect URI http://127.0.0.1:8888/callback.
 """
 
@@ -32,9 +33,12 @@ import urllib.request
 from pathlib import Path
 
 CONFIG = Path("~/.config/spotify").expanduser()
-TOKEN = CONFIG / "token.json"
+TOKEN = Path(os.environ.get("SPOTIFY_TOKEN_FILE", CONFIG / "token.json"))
 REDIRECT = "http://127.0.0.1:8888/callback"
-SCOPES = "playlist-read-private playlist-modify-private playlist-modify-public user-library-read user-top-read"
+SCOPES = (
+    "playlist-read-private playlist-modify-private playlist-modify-public user-library-read"
+    " user-top-read user-read-playback-state user-read-currently-playing user-modify-playback-state"
+)
 API = "https://api.spotify.com/v1"
 COLUMNS = ["position", "uri", "artists", "album", "track", "added_at", "artist_ids"]
 
