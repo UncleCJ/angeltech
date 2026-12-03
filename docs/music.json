@@ -1,20 +1,47 @@
 {
+  "schema_version": 2,
   "updated": "2026-12-03",
-  "about": "Aggregate music profile; see music.md. Playlist links stay fixed when regenerated.",
+  "about": "Public listening profile. Playlist URLs are stable; history and prepared picks stay private.",
+  "playlist_write_default": "read-only",
   "playlists": [
-    {"name": "The divine we create", "for": "most meaningful", "url": "https://open.spotify.com/playlist/6dnNg2FshwVTtyQuTIn4A7"},
-    {"name": "Work mix", "for": "focused work, calm blocks", "url": "https://open.spotify.com/playlist/2sjtp53vae5QDooB7mvaLz"},
-    {"name": "Break", "for": "a few minutes of forgotten favourites", "url": "https://open.spotify.com/playlist/0hrqFJ2CRb4iqx88BU7PE0"},
-    {"name": "Calm afternoon", "for": "shared room, on shuffle", "url": "https://open.spotify.com/playlist/1pNhCrTFN3wBcHNjqvw5o2"},
-    {"name": "Estonia", "for": "Estonian favourites", "url": "https://open.spotify.com/playlist/2JUOcG3LNPl7pUOelfUpTI"},
-    {"name": "Sacreligious", "for": "fun mood music", "url": "https://open.spotify.com/playlist/6MZ75y6tNtboTicz2lDhRC"},
-    {"name": "Rebellious", "for": "fun mood music", "url": "https://open.spotify.com/playlist/3AKHXdmtnNQosSMSzq6js0"},
-    {"name": "Top artists", "for": "the old bulk playlist", "url": "https://open.spotify.com/playlist/4vCFQp1v7bigtjIwYwvhSf"}
+    {"id":"divine","name":"The divine we create","for":"most meaningful","url":"https://open.spotify.com/playlist/6dnNg2FshwVTtyQuTIn4A7"},
+    {"id":"work-mix","name":"Work mix","for":"focused work, calm blocks","url":"https://open.spotify.com/playlist/2sjtp53vae5QDooB7mvaLz","target_minutes":90},
+    {"id":"break","name":"Break","for":"a few minutes of forgotten favourites","url":"https://open.spotify.com/playlist/0hrqFJ2CRb4iqx88BU7PE0","write_policy":"generated"},
+    {"id":"calm-afternoon","name":"Calm afternoon","for":"shared room, on shuffle","url":"https://open.spotify.com/playlist/1pNhCrTFN3wBcHNjqvw5o2","shuffle":true},
+    {"id":"estonia","name":"Estonia","for":"Estonian favourites","url":"https://open.spotify.com/playlist/2JUOcG3LNPl7pUOelfUpTI","curation_years":[2007,2010]},
+    {"id":"sacreligious","name":"Sacreligious","for":"fun mood music","url":"https://open.spotify.com/playlist/6MZ75y6tNtboTicz2lDhRC"},
+    {"id":"rebellious","name":"Rebellious","for":"fun mood music","url":"https://open.spotify.com/playlist/3AKHXdmtnNQosSMSzq6js0"},
+    {"id":"top-artists","name":"Top artists","for":"the old bulk playlist","url":"https://open.spotify.com/playlist/4vCFQp1v7bigtjIwYwvhSf"}
   ],
-  "top_artists": {
-    "2005-2006": ["Johnny Cash", "bob hund", "Nine Inch Nails", "Rammstein", "Pink Floyd", "Doris", "Svenska Akademien", "Nick Cave and the Bad Seeds", "Air", "R.E.M.", "Donovan", "Doktor Kosmos"],
-    "2007-2014": ["Depeche Mode", "Kent", "Doktor Kosmos", "Johnny Cash", "bob hund", "R.E.M.", "The Magnetic Fields", "Aphex Twin", "Snog", "The Magic Numbers", "Timbuktu", "Air"],
-    "2017-2026": ["Depeche Mode", "Johnny Cash", "Doktor Kosmos", "Kent", "R.E.M.", "The Magnetic Fields", "Timbuktu", "Nick Cave & the Bad Seeds", "Freddie Wadling", "Emil Jensen", "Air", "Rammstein"]
+  "modes": [
+    {"id":"focus","label":"Focus · 90 min","playlist":"work-mix"},
+    {"id":"break","label":"Five-minute break","playlist":"break","recipe":"forgotten-5"},
+    {"id":"shared-room","label":"Shared room","playlist":"calm-afternoon"},
+    {"id":"estonia","label":"Estonian favourites","playlist":"estonia"},
+    {"id":"wordplay","label":"One step sideways: wordplay","recipe":"wordplay-neighbours"}
+  ],
+  "recipes": {
+    "forgotten-5":{"target_seconds":300,"min_listening_days":3,"quiet_days":1095},
+    "year-in-my-ears":{"min_days_in_year":2},
+    "wordplay-neighbours":{"strand":"words","status":"planned"}
   },
-  "banned_artists": ["Creedence Clearwater Revival", "John Fogerty"]
+  "top_artists": {
+    "2005-2006":["Johnny Cash","bob hund","Nine Inch Nails","Rammstein","Pink Floyd","Doris","Svenska Akademien","Nick Cave and the Bad Seeds","Air","R.E.M.","Donovan","Doktor Kosmos"],
+    "2007-2014":["Depeche Mode","Kent","Doktor Kosmos","Johnny Cash","bob hund","R.E.M.","The Magnetic Fields","Aphex Twin","Snog","The Magic Numbers","Timbuktu","Air"],
+    "2017-2026":["Depeche Mode","Johnny Cash","Doktor Kosmos","Kent","R.E.M.","The Magnetic Fields","Timbuktu","Nick Cave & the Bad Seeds","Freddie Wadling","Emil Jensen","Air","Rammstein"]
+  },
+  "artist_aliases": {
+    "Nick Cave and the Bad Seeds":"Nick Cave & the Bad Seeds"
+  },
+  "strands": {
+    "words":{"label":"Words that carry","seeds":["Johnny Cash","Leonard Cohen","Nick Cave & the Bad Seeds","Freddie Wadling","bob hund","Doktor Kosmos","Babian"],"themes":["wordplay","audacious humour"]},
+    "synth-industrial":{"label":"Synth and industrial","seeds":["Depeche Mode","Snog","Covenant","Nine Inch Nails","Rammstein","Welle:Erdball"],"themes":["C64 music","Amiga music"]},
+    "psychedelia-electronica":{"label":"Psychedelia and electronica","seeds":["Pink Floyd","The Doors","Donovan","Air","Aphex Twin","Shpongle"]},
+    "estonian":{"label":"Estonian favourites","seeds":["Genialistid","Bonzo","Pastacas","Metsatöll","Antonina"]},
+    "finnish":{"label":"Finnish favourites","seeds":["Marko Haavisto & Poutahaukat","Eläkeläiset"]},
+    "work":{"label":"Work mode","seeds":["Erik Satie","Keith Jarrett","Brian Eno","Nils Frahm"],"references":["The Köln Concert"],"themes":["ambient"]}
+  },
+  "lyric_languages":{"preferred":"sv","also_interested_in":["et","fi","de","da","pt"]},
+  "banned_artists":["Creedence Clearwater Revival","John Fogerty"],
+  "artist_exclusions":{"unknown_track_exceptions":3,"default_until_reviewed":"exclude"}
 }
