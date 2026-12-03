@@ -4,7 +4,7 @@
 # ///
 """Export a last.fm user's scrobbles to a TSV file, resumably.
 
-    lastfm-export USER OUT.tsv
+    lastfm-export USER OUT.tsv [--loved-out LOVES.tsv]
 
 The API key comes from $LASTFM_API_KEY, or the file named by $LASTFM_API_KEY_FILE
 (default ~/.config/lastfm/api-key). Run it again to resume an interrupted export or to
@@ -39,9 +39,16 @@ RETRIES = 6
 
 
 def main() -> None:
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    loved_out = None
+    if len(args) == 4 and args[2] == "--loved-out":
+        loved_out = Path(args.pop())
+        args.pop()
+    if len(args) != 2:
         sys.exit(__doc__)
-    user, out = sys.argv[1], Path(sys.argv[2])
+    user, out = args[0], Path(args[1])
+    if loved_out is not None and loved_out.resolve() == out.resolve():
+        sys.exit("--loved-out must differ from the scrobbles path")
     key = api_key()
     rows = read_tsv(out)
     print(f"{len(rows)} scrobbles on disk", file=sys.stderr)
@@ -51,6 +58,8 @@ def main() -> None:
     finally:  # also on Ctrl-C or a fatal error: keep what was fetched
         write_tsv(out, rows)
     print(f"{len(rows)} scrobbles in {out}", file=sys.stderr)
+    if loved_out is not None:
+        write_loved(user, key, loved_out)
 
 
 def api_key() -> str:
@@ -58,6 +67,35 @@ def api_key() -> str:
         return key.strip()
     path = os.environ.get("LASTFM_API_KEY_FILE", "~/.config/lastfm/api-key")
     return Path(path).expanduser().read_text().strip()
+
+
+def write_loved(user: str, key: str, path: Path) -> None:
+    rows = set()
+    for page in itertools.count(1):
+        data = call({
+            "method": "user.getlovedtracks",
+            "user": user,
+            "api_key": key,
+            "format": "json",
+            "limit": "50",
+            "page": str(page),
+        })["lovedtracks"]
+        tracks = data.get("track") or []
+        if isinstance(tracks, dict):
+            tracks = [tracks]
+        rows.update(
+            (clean(t["artist"]["name"]), clean(t["name"])) for t in tracks
+        )
+        if page >= int(data["@attr"]["totalPages"]):
+            break
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(
+        "artist\ttrack\n" + "".join(f"{a}\t{t}\n" for a, t in sorted(rows)),
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+    print(f"{len(rows)} loved tracks in {path}", file=sys.stderr)
 
 
 def backfill(user: str, key: str, rows: set[tuple], out: Path) -> None:

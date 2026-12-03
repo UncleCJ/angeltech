@@ -4,16 +4,18 @@ Intentions, in rough order. Started December 2026. Done items move into README o
 
 1. **Diary**: a low-friction daily entry (`private/journal/`), with capture from the phone
    through the dotfiles repository's mobile utilities. Two modes besides the plain entry:
-   stream-of-consciousness capture (raw, unedited) and creative writing.
-2. **Therapeutic methods**: discussing and supporting methods from cognitive and related
+   stream-of-consciousness capture (raw, unedited) and creative writing (personal essays).
+2. **Essay outlet**: revive a blog for semi-public personal essays, the outward side of the
+   diary's creative writing. Which outlet (an old blog, Medium or a new one) is open.
+3. **Therapeutic methods**: discussing and supporting methods from cognitive and related
    therapies (exercises, thought records, follow-ups between appointments), as a
    complement to care, not a substitute.
-3. **Backup of the private line**: the `private` commit never leaves this computer; keep the
+4. **Backup of the private line**: the `private` commit never leaves this computer; keep the
    hand-written files in a private cloud folder too (as synthetic_genealogy's `backup.py`
    does), and restore by copying back.
-4. **Recall**: short, derived indexes (per month, per topic) so a session can find past
+5. **Recall**: short, derived indexes (per month, per topic) so a session can find past
    entries without reading them all; built by a tool, cached, hand-editable.
-5. **Philosophy and self-understanding**: running notes in `private/notes/`, one topic per
+6. **Philosophy and self-understanding**: running notes in `private/notes/`, one topic per
    file, linked from the journal where they arose.
 6. **Everyday utilities**: small tools specific to this work, kept here; general shell
    helpers go to dotfiles. First candidate: prescription refills, so a medicine
