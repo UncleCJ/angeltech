@@ -49,6 +49,20 @@ Not categories, just threads that run through it:
 Generated playlists keep their link when regenerated, so a printed QR code or a phone
 Shortcut never goes stale. Links are in [music.json](music.json).
 
+## Decks
+
+A generated playlist is a deck, as in deck-building card games: drawn fresh from a pool
+by fixed rules, so each one has its own character. Default length: **4 hours**, enough
+for half a day or a car trip, short enough that chance still shapes each deck.
+
+- Top artists (planned rules): every artist in the top set gets a card; the most played
+  tracks get extra cards, growing with the square root of plays, so winners show up more
+  without crowding out the rare ones.
+- Skips count against a card: a play shorter than a minute is a weak downvote for the
+  track and its artist (`bin/skips`).
+- Randomness goes into building the deck, not into playback: a deck is put in random
+  order and played unshuffled, so the play history keeps a chronology that can be read.
+
 ## On the phone
 
 A Shortcut can read this repository's `music.json` and offer the playlists as a menu:
@@ -70,5 +84,6 @@ List by `name`, then Open URL with the chosen `url`.
 ## Tools
 
 In this repository: `bin/lastfm-export` (scrobbles to TSV), `bin/spotify` (playlists: export,
-remove, resolve, fill), `bin/forgotten-favourites`, `bin/playlist-fit`. In dotfiles: `qr`,
+remove, resolve, fill), `bin/forgotten-favourites`, `bin/playlist-fit`, `bin/skips` (likely skips and votes from a
+play log kept with `spotify recent`). In dotfiles: `qr`,
 `musicfeed`. The music tools are planned to move to dotfiles ([roadmap](roadmap.md)).

@@ -10,6 +10,8 @@
     spotify resolve < ARTIST_TRACK.tsv  find tracks; prints uri, duration_ms, artist, track
     spotify fill NAME < URIS            replace the contents of one's own playlist NAME
                                         (created, private, if missing); prints its link
+    spotify recent LOG.tsv              merge the last 50 plays into a play log (one row
+                                        per play, keyed by played_at; never shrinks)
 
 PLAYLIST is an ID or an open.spotify.com link. The client ID is read from
 ~/.config/spotify/client-id; the token is kept in ~/.config/spotify/token.json
@@ -38,6 +40,7 @@ REDIRECT = "http://127.0.0.1:8888/callback"
 SCOPES = (
     "playlist-read-private playlist-modify-private playlist-modify-public user-library-read"
     " user-top-read user-read-playback-state user-read-currently-playing user-modify-playback-state"
+    " user-read-recently-played"
 )
 API = "https://api.spotify.com/v1"
 COLUMNS = ["position", "uri", "artists", "album", "track", "added_at", "artist_ids"]
@@ -56,6 +59,8 @@ def main() -> None:
             )
         case ["resolve"]:
             resolve(sys.stdin)
+        case ["recent", log]:
+            recent(Path(log))
         case ["fill", name]:
             fill(name, [line.strip() for line in sys.stdin if line.strip()])
         case _:
@@ -298,6 +303,35 @@ def own_playlist(name: str) -> str | None:
                 return playlist["id"]
         url = page.get("next")
     return None
+
+
+PLAY_COLUMNS = ["played_at", "uri", "duration_ms", "artists", "track", "context", "artist_ids"]
+
+
+def recent(log: Path) -> None:
+    """Spotify keeps only the last 50 plays (of 30 s or more), so run this now and then."""
+    plays = {}
+    if log.exists():
+        with log.open() as f:
+            plays = {row["played_at"]: row for row in csv.DictReader(f, delimiter="\t")}
+    before = len(plays)
+    for item in call("GET", "/me/player/recently-played?limit=50")["items"]:
+        track = item["track"]
+        plays[item["played_at"]] = {
+            "played_at": item["played_at"],
+            "uri": track["uri"],
+            "duration_ms": str(track["duration_ms"]),
+            "artists": "; ".join(a["name"] for a in track["artists"]),
+            "track": track["name"],
+            "context": (item.get("context") or {}).get("uri") or "",
+            "artist_ids": "; ".join(a.get("id") or "" for a in track["artists"]),
+        }
+    log.parent.mkdir(parents=True, exist_ok=True)
+    rows = [plays[k] for k in sorted(plays)]
+    lines = ["\t".join(PLAY_COLUMNS)]
+    lines += ["\t".join(clean(row[c]) for c in PLAY_COLUMNS) for row in rows]
+    log.write_text("\n".join(lines) + "\n")
+    print(f"{len(plays) - before} new plays, {len(plays)} in {log}", file=sys.stderr)
 
 
 def clean(value: str) -> str:

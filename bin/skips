@@ -1,0 +1,83 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Mark likely skips in a play log (from `spotify recent`). Plain TSV in and out.
+
+    skips LOG.tsv [--under 60]          each play with listened_s and skipped (1/0)
+    skips LOG.tsv --votes               per artist and per track: plays, skips, score
+
+played_at marks the end of a play (checked once against what was playing), so listened
+time is estimated as the gap since the previous play.
+A play counts as skipped when that gap is under --under seconds and shorter than the
+track. Gaps longer than the track (pauses, stops) count as listened. Spotify does not log
+plays under 30 s at all, so the quickest skips are invisible. A skip is a weak downvote:
+score = plays - 2 * skips, summed per track and per artist.
+"""
+
+import argparse
+import csv
+import sys
+from collections import Counter
+from datetime import datetime
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("log")
+    parser.add_argument("--under", type=int, default=60)
+    parser.add_argument("--votes", action="store_true")
+    args = parser.parse_args()
+    plays = mark(read(args.log), args.under)
+    if args.votes:
+        print_votes(plays)
+    else:
+        print_plays(plays)
+
+
+def read(path: str) -> list[dict]:
+    with open(path) as f:
+        return sorted(csv.DictReader(f, delimiter="\t"), key=lambda r: r["played_at"])
+
+
+def mark(plays: list[dict], under: int) -> list[dict]:
+    for previous, play in zip([None] + plays[:-1], plays):
+        if previous is None:
+            play["listened_s"], play["skipped"] = "", "0"
+            continue
+        gap = (when(play) - when(previous)).total_seconds()
+        length = int(play["duration_ms"]) / 1000
+        play["listened_s"] = str(round(min(gap, length)))
+        play["skipped"] = "1" if gap < under and gap < length else "0"
+    return plays
+
+
+def when(play: dict) -> datetime:
+    return datetime.fromisoformat(play["played_at"].replace("Z", "+00:00"))
+
+
+def print_plays(plays: list[dict]) -> None:
+    columns = ["played_at", "listened_s", "skipped", "artists", "track", "uri"]
+    print("\t".join(columns))
+    for play in plays:
+        print("\t".join(play[c] for c in columns))
+
+
+def print_votes(plays: list[dict]) -> None:
+    print("kind\tname\tplays\tskips\tscore")
+    for kind, key in (("artist", "artists"), ("track", "track")):
+        count, skipped = Counter(), Counter()
+        for play in plays:
+            name = (
+                play[key]
+                if kind == "artist"
+                else f"{play['artists']} – {play['track']}"
+            )
+            count[name] += 1
+            skipped[name] += play["skipped"] == "1"
+        for name, n in count.most_common():
+            print(f"{kind}\t{name}\t{n}\t{skipped[name]}\t{n - 2 * skipped[name]}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

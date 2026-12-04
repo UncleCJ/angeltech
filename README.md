@@ -32,4 +32,5 @@ this repository holds what is specific to the work here.
 | `bin/spotify` | Spotify Web API helper: login, export, remove, resolve, fill a playlist |
 | `bin/forgotten-favourites` | Lists tracks once played often and not for years, from the scrobbles |
 | `bin/playlist-fit` | Picks random tracks that fit a length, one per artist |
+| `bin/skips` | Marks likely skips in a play log (`spotify recent`); per-artist and per-track votes |
 | `hooks/pre-push` | Guard against pushing private commits with git |
