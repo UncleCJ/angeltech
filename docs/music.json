@@ -1,17 +1,30 @@
 {
-  "schema_version": 2,
+  "@context": {
+    "@base": "https://github.com/UncleCJ/angeltech/blob/main/docs/music/playlist/",
+    "@vocab": "https://github.com/UncleCJ/angeltech/blob/main/docs/music.md#",
+    "schema": "https://schema.org/",
+    "mb": "https://musicbrainz.org/artist/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "url": {"@id":"schema:url","@type":"@id"},
+    "playlists": {"@id":"schema:hasPart"},
+    "artists": {"@id":"schema:mentions","@container":"@index"},
+    "artist_aliases": {"@type":"@json"}
+  },
+  "schema_version": 3,
   "updated": "2026-12-03",
   "about": "Public listening profile. Playlist URLs are stable; history and prepared picks stay private.",
   "playlist_write_default": "read-only",
   "playlists": [
-    {"id":"divine","name":"The divine we create","for":"most meaningful","url":"https://open.spotify.com/playlist/6dnNg2FshwVTtyQuTIn4A7"},
-    {"id":"work-mix","name":"Work mix","for":"focused work, calm blocks","url":"https://open.spotify.com/playlist/2sjtp53vae5QDooB7mvaLz","target_minutes":90},
-    {"id":"break","name":"Break","for":"a few minutes of forgotten favourites","url":"https://open.spotify.com/playlist/0hrqFJ2CRb4iqx88BU7PE0","write_policy":"generated"},
-    {"id":"calm-afternoon","name":"Calm afternoon","for":"shared room, on shuffle","url":"https://open.spotify.com/playlist/1pNhCrTFN3wBcHNjqvw5o2","shuffle":true},
-    {"id":"estonia","name":"Estonia","for":"Estonian favourites","url":"https://open.spotify.com/playlist/2JUOcG3LNPl7pUOelfUpTI","curation_years":[2007,2010]},
-    {"id":"sacreligious","name":"Sacreligious","for":"fun mood music","url":"https://open.spotify.com/playlist/6MZ75y6tNtboTicz2lDhRC"},
-    {"id":"rebellious","name":"Rebellious","for":"fun mood music","url":"https://open.spotify.com/playlist/3AKHXdmtnNQosSMSzq6js0"},
-    {"id":"top-artists","name":"Top artists","for":"the old bulk playlist","url":"https://open.spotify.com/playlist/4vCFQp1v7bigtjIwYwvhSf"}
+    {"id":"divine","type":"schema:MusicPlaylist","name":"The divine we create","for":"most meaningful","url":"https://open.spotify.com/playlist/6dnNg2FshwVTtyQuTIn4A7"},
+    {"id":"work-mix","type":"schema:MusicPlaylist","name":"Work mix","for":"focused work, calm blocks","url":"https://open.spotify.com/playlist/2sjtp53vae5QDooB7mvaLz","target_minutes":90},
+    {"id":"break","type":"schema:MusicPlaylist","name":"Break","for":"a few minutes of forgotten favourites","url":"https://open.spotify.com/playlist/0hrqFJ2CRb4iqx88BU7PE0","write_policy":"generated"},
+    {"id":"calm-afternoon","type":"schema:MusicPlaylist","name":"Calm afternoon","for":"shared room, on shuffle","url":"https://open.spotify.com/playlist/1pNhCrTFN3wBcHNjqvw5o2","shuffle":true},
+    {"id":"estonia","type":"schema:MusicPlaylist","name":"Estonia","for":"Estonian favourites","url":"https://open.spotify.com/playlist/2JUOcG3LNPl7pUOelfUpTI","curation_years":[2007,2010]},
+    {"id":"sacreligious","type":"schema:MusicPlaylist","name":"Sacreligious","for":"fun mood music","url":"https://open.spotify.com/playlist/6MZ75y6tNtboTicz2lDhRC"},
+    {"id":"rebellious","type":"schema:MusicPlaylist","name":"Rebellious","for":"fun mood music","url":"https://open.spotify.com/playlist/3AKHXdmtnNQosSMSzq6js0"},
+    {"id":"top-artists","type":"schema:MusicPlaylist","name":"Top artists","for":"top 100 artists, 3 most played tracks each","url":"https://open.spotify.com/playlist/2bPew77cOyHY2tmfLlflZq"}
   ],
   "modes": [
     {"id":"focus","label":"Focus · 90 min","playlist":"work-mix"},
@@ -41,7 +54,55 @@
     "finnish":{"label":"Finnish favourites","seeds":["Marko Haavisto & Poutahaukat","Eläkeläiset"]},
     "work":{"label":"Work mode","seeds":["Erik Satie","Keith Jarrett","Brian Eno","Nils Frahm"],"references":["The Köln Concert"],"themes":["ambient"]}
   },
-  "lyric_languages":{"preferred":"sv","also_interested_in":["et","fi","de","da","pt"]},
-  "banned_artists":["Creedence Clearwater Revival","John Fogerty"],
-  "artist_exclusions":{"unknown_track_exceptions":3,"default_until_reviewed":"exclude"}
+  "lyric_languages": {
+    "preferred":"sv",
+    "also_interested_in":["et","fi","de","da","pt"]
+  },
+  "banned_artists": ["Creedence Clearwater Revival","John Fogerty"],
+  "artist_exclusions": {
+    "unknown_track_exceptions":3,
+    "default_until_reviewed":"exclude"
+  },
+  "artists": {
+    "Air":{"id":"mb:cb67438a-7f50-4f2b-a6f1-2bb2729fd538","type":"schema:MusicGroup"},
+    "Antonina":{"id":"mb:91c3a8e5-c1f0-4d1d-afb0-7afe2a618264","type":"schema:MusicGroup"},
+    "Aphex Twin":{"id":"mb:f22942a1-6f70-4f48-866e-238cb2308fbd","type":"schema:MusicGroup"},
+    "Babian":{"id":"mb:89f1a4d3-cf57-4e12-8ad2-427587c5a274","type":"schema:MusicGroup"},
+    "bob hund":{"id":"mb:35e991b9-abf7-41dc-ab0e-0ca947463808","type":"schema:MusicGroup"},
+    "Bonzo":{"id":"mb:08e9e52c-e80b-48d1-988f-a2e85cd9c2b8","type":"schema:MusicGroup"},
+    "Brian Eno":{"id":"mb:ff95eb47-41c4-4f7f-a104-cdc30f02e872","type":"schema:MusicGroup"},
+    "Covenant":{"id":"mb:879a449d-506a-422c-9fb8-8af01d3d04ae","type":"schema:MusicGroup"},
+    "Creedence Clearwater Revival":{"id":"mb:109958eb-a335-4c5e-907e-597ff4c6af46","type":"schema:MusicGroup"},
+    "Depeche Mode":{"id":"mb:8538e728-ca0b-4321-b7e5-cff6565dd4c0","type":"schema:MusicGroup"},
+    "Doktor Kosmos":{"id":"mb:cbc39346-994b-4bf1-9c7f-94f7d6536bf6","type":"schema:MusicGroup"},
+    "Donovan":{"id":"mb:72d7d717-0837-4f2a-9641-d0f9fdd3acf7","type":"schema:MusicGroup"},
+    "Doris":{"id":"mb:8a17e1f7-9b02-4074-b8ae-c4c2ac26f380","type":"schema:MusicGroup"},
+    "Eläkeläiset":{"id":"mb:09c8218d-454a-489f-b500-80b305f79917","type":"schema:MusicGroup"},
+    "Emil Jensen":{"id":"mb:e9f1425f-3f67-4920-9e33-0c994b05a4c5","type":"schema:MusicGroup"},
+    "Erik Satie":{"id":"mb:e1d521ea-5b97-4981-987c-ba988b2a87d7","type":"schema:MusicGroup"},
+    "Freddie Wadling":{"id":"mb:f5a4e0dd-fddd-4b7b-accb-dc859e285fcc","type":"schema:MusicGroup"},
+    "Genialistid":{"id":"mb:4e0b97cc-4dc3-4503-9346-702a3bbae847","type":"schema:MusicGroup"},
+    "John Fogerty":{"id":"mb:c3649208-0ebe-449b-b1d7-4bd6c560f109","type":"schema:MusicGroup"},
+    "Johnny Cash":{"id":"mb:d43d12a1-2dc9-4257-a2fd-0a3bb1081b86","type":"schema:MusicGroup"},
+    "Keith Jarrett":{"id":"mb:061c4920-3ea6-4835-98f6-02f3b82f5e3a","type":"schema:MusicGroup"},
+    "Kent":{"id":"mb:c2764f38-febf-4e47-a0d7-687980aabf38","type":"schema:MusicGroup"},
+    "Leonard Cohen":{"id":"mb:65314b12-0e08-43fa-ba33-baaa7b874c15","type":"schema:MusicGroup"},
+    "Marko Haavisto & Poutahaukat":{"id":"mb:01e60532-08e8-4ec9-8427-5bf5293a4ff7","type":"schema:MusicGroup"},
+    "Metsatöll":{"id":"mb:35525e20-eaa9-422c-a463-007acd12c74f","type":"schema:MusicGroup"},
+    "Nick Cave & the Bad Seeds":{"id":"mb:172e1f1a-504d-4488-b053-6344ba63e6d0","type":"schema:MusicGroup"},
+    "Nils Frahm":{"id":"mb:d03a54bc-6e07-4c04-a8d4-7fbf2bd07a01","type":"schema:MusicGroup"},
+    "Nine Inch Nails":{"id":"mb:b7ffd2af-418f-4be2-bdd1-22f8b48613da","type":"schema:MusicGroup"},
+    "Pastacas":{"id":"mb:f0a38866-3724-4aee-931f-f50b949e50c0","type":"schema:MusicGroup"},
+    "Pink Floyd":{"id":"mb:83d91898-7763-47d7-b03b-b92132375c47","type":"schema:MusicGroup"},
+    "R.E.M.":{"id":"mb:ea4dfa26-f633-4da6-a52a-f49ea4897b58","type":"schema:MusicGroup"},
+    "Rammstein":{"id":"mb:b2d122f9-eadb-4930-a196-8f221eeb0c66","type":"schema:MusicGroup"},
+    "Shpongle":{"id":"mb:ffe9ec08-6b6b-4993-9394-e280b429dbfd","type":"schema:MusicGroup"},
+    "Snog":{"id":"mb:d7a2ea77-0850-4480-8964-246c0a3d6efe","type":"schema:MusicGroup"},
+    "Svenska Akademien":{"id":"mb:1da6a029-6a19-41de-a7f9-e6f90f627225","type":"schema:MusicGroup"},
+    "The Doors":{"id":"mb:9efff43b-3b29-4082-824e-bc82f646f93d","type":"schema:MusicGroup"},
+    "The Magic Numbers":{"id":"mb:3b3531c4-cd2d-4df0-897c-a2e29b8341fc","type":"schema:MusicGroup"},
+    "The Magnetic Fields":{"id":"mb:3ff72a59-f39d-411d-9f93-2d4a86413013","type":"schema:MusicGroup"},
+    "Timbuktu":{"id":"mb:d36fe8ec-df8e-4c96-8d8f-df815a8ee52c","type":"schema:MusicGroup"},
+    "Welle:Erdball":{"id":"mb:67d6773b-f927-493a-ae48-b5ad7c522291","type":"schema:MusicGroup"}
+  }
 }

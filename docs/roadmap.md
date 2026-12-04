@@ -32,6 +32,10 @@ Intentions, in rough order. Started December 2026. Done items move into README o
    understanding behind them, with aggregate taste data made public (no minute-by-minute
    history). Open threads: a break signal that works (music alone did not), shared music
    for the cottage, the mp3 archive and CD rips, phone access to local files.
+   Margins: spoken notes about music captured raw on the phone, reviewed by hand before any
+   model interprets them, stored privately as assertions (prefer, avoid, evokes, seed for,
+   each with scope and provenance) that point at the public IDs in `music.json`; Wikidata
+   links for places and languages.
 9. **Activity awareness**: look at the activity data there is (terminal, as `glasses` does;
    Mac and phone/tablet apps and browser; Health and Garmin) to notice long focus without
    breaks. The watch suggests breaks on stress but misses two hours of focused typing.

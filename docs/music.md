@@ -55,6 +55,18 @@ A Shortcut can read this repository's `music.json` and offer the playlists as a 
 Get Contents of URL (the raw file on GitHub), Get Dictionary Value `playlists`, Choose from
 List by `name`, then Open URL with the chosen `url`.
 
+## As linked data
+
+`music.json` is also JSON-LD: plain JSON for Shortcuts and scripts, which ignore the
+`@context`, and a small graph for tools that read it (254 triples, checked with pyld).
+
+- Playlists are `schema:MusicPlaylist` nodes, named by their stable `id`.
+- `artists` links the names used in the file to MusicBrainz (`mb:`), as `schema:MusicGroup`.
+  Names stay plain strings elsewhere; this index is where they gain an identity.
+- Terms without a schema.org match (strands, modes, recipes) fall back to this page.
+- Planned: Wikidata links for public entities (places, languages), and private margin notes
+  that refer to the same IDs from `private/` ([roadmap](roadmap.md)).
+
 ## Tools
 
 In this repository: `bin/lastfm-export` (scrobbles to TSV), `bin/spotify` (playlists: export,
