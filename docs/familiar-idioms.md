@@ -55,3 +55,13 @@ together. Now it comes out `shöttbullee?`.
 
 Tidy work clothes, especially if they’re new. The “spiritual armor”
 bit is from my free-church upbringing. Still works.
+
+## Mantelåldern (the Cape Age)
+
+Our amstaff is a fryslort: she hates being cold. When she gets off
+the sofa with the blanket still draped over her back, she’s in her
+Cape Age. It’s a stage of life.
+
+It’s also a period in history, according to my brother-in-law.
+Late in a game of *När då, då?*, we were asked what era a royal
+cape was from. “Mantelåldern?”
