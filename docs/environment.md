@@ -25,6 +25,7 @@ support in the surroundings instead of relying on willpower. An occupational the
 | Memory of weeks and months is jumbled | External memory | Journal and notes (private), indexes on the roadmap |
 | Sound environment for work, breaks and company | Prepared environment | Playlists regenerated in place (`bin/spotify`, `bin/playlist-fit`); see [music.md](music.md) |
 | Starting something takes effort | One-tap start | QR codes (`qr`, dotfiles) and phone Shortcuts for fixed playlist links |
+| Reinforcement kept in sight | Prepared environment | Quote wallpapers; see [quotes.md](quotes.md) and [wallpapers.csv](wallpapers.csv) |
 | Others (or Claude) can't see what happened | Shared context | `termfeed` and `musicfeed` (dotfiles): recent commands and listening, with each prompt |
 
 ## Lessons so far

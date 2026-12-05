@@ -25,7 +25,7 @@ this repository holds what is specific to the work here.
 | `private/quotes.md` | Private: reinforcing quotes (source for the desktop wallpapers) |
 | `private/idioms.md` | Private: familiar idioms, shared shorthand with agreed meanings (always loaded) |
 | `private/notes/` | Private: philosophy and other running notes, one topic per file |
-| `docs/` | Public: privacy workflow, roadmap, environment as support, music profile (`music.md`, `music.json`) |
+| `docs/` | Public: privacy workflow, roadmap, environment as support, quotes (`quotes.md`, wallpaper index `wallpapers.csv`), music profile (`music.md`, `music.json`) |
 | `bin/dotfiles-news` | Prints dotfiles commits since the last session (run at session start) |
 | `bin/backup-private` | Backs up the private line as an encrypted bundle (see docs/privacy-workflow.md) |
 | `bin/lastfm-export` | Exports a last.fm user's scrobbles to TSV, resumably |
