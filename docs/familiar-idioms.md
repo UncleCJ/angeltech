@@ -84,3 +84,23 @@ a dog pushed through. First, count the dogs.
 It’s our slightly grand name for flagging a small thing that’s out
 of the ordinary, before deciding what happened or whose job it is
 to deal with it.
+
+## Turbo-lagg
+
+*Pshhh.* Sometimes I don’t notice that something is too much, or that
+I’d rather say no, until it’s over. I can have a genuinely good time
+and still get home with a hangover from a party I didn’t drink at.
+I call it turbo-lagg because I notice the pressure when it starts
+to come off.
+
+## Traktorkonvertering (tractor conversion)
+
+For a while, everyday life felt like doing 120 on the motorway:
+slightly too fast, but somehow also the speed I was expected to
+keep up. I was tired enough to want to close my eyes for a second,
+which is not a great plan at 120.
+
+Someone asked if I’d rather be a sports car or a tractor. Easy:
+tractor. The question is what gearing suits the engine I’ve got.
+What would I change about an ordinary week so it didn’t need to
+run at motorway speed? See also [ostressbar](#ostressbar).
