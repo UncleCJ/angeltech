@@ -60,6 +60,10 @@ for half a day or a car trip, short enough that chance still shapes each deck.
   without crowding out the rare ones.
 - Skips count against a card: a play shorter than a minute is a weak downvote for the
   track and its artist (`bin/skips`).
+- Each deck gets a private card when it is built or rebuilt (`private/music/decks/<id>.md`,
+  free text): intent, context, pool, weighting, times, length, plays seen, and CJ's comments
+  as they come. A session can work on one deck from its card, the play log and the
+  comments, without the history of the session that built it.
 - Randomness goes into building the deck, not into playback: a deck is put in random
   order and played unshuffled, so the play history keeps a chronology that can be read.
 
