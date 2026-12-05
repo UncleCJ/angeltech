@@ -1,0 +1,57 @@
+# Familiar idioms
+
+Some phrases are easier to say than the whole thing they bring to mind.
+A few words can call back a conversation, a running joke, or a lesson
+learned by doing something more than once. Here are a few I’ve kept.
+
+## ostressbar (Swedish)
+
+A word for how work feels when I have enough say in how I do it that
+the day doesn’t wear me out. It doesn’t have to be a quiet day. I can
+be busy, interested, even excited, without feeling the next thing on
+the schedule pressing on me.
+
+I started using the word in conversations about what makes a workday
+sustainable. A small example: a 45-minute handover where I was there
+for the conversation and didn’t once think to check the time.
+As a message, `ostressbar` is enough to say it’s that kind of day.
+
+## BDN — bästa dagen någonsin (Swedish; “best day ever”)
+
+A friend wrote a song in which the narrator decides that today is the
+best day ever. We now send each other `BDN?`. It’s less “Is this really
+the best day you’ve ever had?” and more “How’s today going? Anything
+good worth noticing?” Sometimes the answer is no.
+
+## Serendipity
+
+I use this for a coincidence that feels meaningful without needing it
+to mean more than that. Someone brings up exactly the line I’ve had in
+mind but haven’t said out loud. There may be a good explanation for why
+we both thought of it. That doesn’t take away the pleasure.
+
+## Embrace the creeper
+
+When a creeper blows up something you built in Minecraft, it’s annoying.
+But you don’t have to put it back exactly as it was. You’ve built it
+once already, so you know what you’d do differently. The next version
+is often simpler. Sometimes it takes another creeper.
+
+## shöttbullee? (Swedish, more or less)
+
+It started as `köttbulle?` (“meatball?”), after the bit in the Swedish
+Christmas broadcast where Tramp nudges his last meatball over to Lady.
+
+Then came [xkcd’s “Tech Support”](https://xkcd.com/806/), which imagines
+a phone queue where you can say `shibboleet` and get put through to
+someone who knows what they’re doing. That sent us to Judges 12,
+where the way you pronounced *shibboleth* could get you killed, and
+then to a conversation with a friend: “What do you mean, wheat?”
+
+Somewhere along the way, `köttbulle?` and `shibboleet` got stuck
+together. Now it comes out `shöttbullee?`.
+
+## Rustning (armor)
+
+Tidy work clothes, especially if they’re new. The “spiritual armor”
+bit is from my free-church upbringing. Still works.
