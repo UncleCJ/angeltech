@@ -45,8 +45,8 @@ Christmas broadcast where Tramp nudges his last meatball over to Lady.
 Then came [xkcd’s “Tech Support”](https://xkcd.com/806/), which imagines
 a phone queue where you can say `shibboleet` and get put through to
 someone who knows what they’re doing. That sent us to Judges 12,
-where the way you pronounced *shibboleth* could get you killed, and
-then to a conversation with a friend: “What do you mean, wheat?”
+where the way you pronounced *[shibboleth](https://en.wikipedia.org/wiki/Shibboleth)* could get you killed, and
+then to a conversation with a friend: “What do you mean, wheat?” (the literal meaning of the word)
 
 Somewhere along the way, `köttbulle?` and `shibboleet` got stuck
 together. Now it comes out `shöttbullee?`.
