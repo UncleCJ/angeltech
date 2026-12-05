@@ -65,3 +65,22 @@ Cape Age. It’s a stage of life.
 It’s also a period in history, according to my brother-in-law.
 Late in a game of *När då, då?*, we were asked what era a royal
 cape was from. “Mantelåldern?”
+
+## I did it! I poopied in the play-house!
+
+A small child was asked about an incident in a playhouse. He didn’t
+want to lie, but he didn’t much want to own up either. After a long
+pause, he blurted it out, sounding rather proud.
+
+Now it’s what we say when we’ve done something daft and might as
+well admit it.
+
+## Avvikelse (Swedish; “deviation”)
+
+“The yard gate is open” is an avvikelse. “You left the gate open”
+is already a theory. Maybe someone left it open on purpose. Maybe
+a dog pushed through. First, count the dogs.
+
+It’s our slightly grand name for flagging a small thing that’s out
+of the ordinary, before deciding what happened or whose job it is
+to deal with it.
