@@ -18,7 +18,7 @@ As a message, `ostressbar` is enough to say it’s that kind of day.
 
 ## BDN — bästa dagen någonsin (Swedish; “best day ever”)
 
-A friend wrote a song in which the narrator decides that today is the
+A friend shared a song in which the narrator naively decides that today is the
 best day ever. We now send each other `BDN?`. It’s less “Is this really
 the best day you’ve ever had?” and more “How’s today going? Anything
 good worth noticing?” Sometimes the answer is no.
