@@ -50,6 +50,6 @@ Intentions, in rough order. Started December 2026. Done items move into README o
    later location and activity), each line one stretch of the day: local time span, what,
    a few counts. Generated lines are kept apart from CJ's words and may be regenerated
    whole. Music exists: `bin/skips LOG --day DATE` (sessions, playlists, tracks, skips).
-   Still to do: fetch plays several times a day (Spotify keeps only the last 50, so
-   evenings get lost; a scheduled `spotify recent`, in the dotfiles), a focus source from
-   the activity tracking (item 9), and the step that writes the section into the day file.
+   Plays are fetched every two hours by a launchd agent in the dotfiles
+   (`spotify-recent`). Still to do: a focus source from the activity tracking (item 9), and
+   the step that writes the section into the day file.
