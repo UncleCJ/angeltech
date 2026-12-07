@@ -1,0 +1,74 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Gather a day's context lines into the journal's generated section.
+
+    day-context DATE            print the section (dry run)
+    day-context DATE --write    put it into private/journal/YYYY/YYYY-MM-DD.md
+
+The section is "## Context (generated)" with one subsection per source, each filled by a
+small tool's --day output (SOURCES below); a source with nothing that day is left out.
+It ends with an END marker line, so it can be regenerated whole without touching CJ's
+words: an existing section is replaced in place, otherwise the section is appended. A
+missing day file is created with only its title.
+"""
+
+import argparse
+import subprocess
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADING = "## Context (generated)"
+END = "<!-- end of generated context -->"
+# Subsection and the command that prints its lines; {day} and {root} are filled in.
+SOURCES = [
+    ("Music", ["{root}/bin/skips", "{root}/private/music/plays.tsv", "--day", "{day}"]),
+    ("Focus", ["{root}/bin/focus", "--day", "{day}"]),
+]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("day", help="a local date (2026-12-06)")
+    parser.add_argument("--write", action="store_true", help="write into the day file")
+    parser.add_argument("--root", type=Path, default=ROOT, help="the repository")
+    args = parser.parse_args()
+    day = date.fromisoformat(args.day)
+    block = section(day, args.root)
+    if not args.write:
+        print(block, end="")
+        return
+    path = args.root / "private" / "journal" / f"{day.year}" / f"{day}.md"
+    text = path.read_text() if path.exists() else f"# {day.day} {day:%B %Y}\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(merge(text, block))
+    print(f"wrote {path}")
+
+
+def section(day: date, root: Path) -> str:
+    """The generated section, from heading to END marker."""
+    lines = [HEADING, ""]
+    for name, command in SOURCES:
+        argv = [part.format(day=day, root=root) for part in command]
+        out = subprocess.run(argv, capture_output=True, text=True, check=True).stdout
+        if out.strip():
+            lines += [f"### {name}", "", out.strip(), ""]
+    return "\n".join([*lines, END]) + "\n"
+
+
+def merge(text: str, block: str) -> str:
+    """The day file with its generated section replaced, or the section appended."""
+    start = text.find(HEADING)
+    if start == -1:
+        return text.rstrip("\n") + "\n\n" + block
+    end = text.find(END, start)
+    if end == -1:
+        raise SystemExit(f"{HEADING} without its end marker; fix the day file by hand")
+    rest = text[end + len(END) :].lstrip("\n")
+    return text[:start] + block + ("\n" + rest if rest else "")
+
+
+if __name__ == "__main__":
+    main()

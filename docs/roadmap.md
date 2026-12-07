@@ -52,8 +52,10 @@ Intentions, in rough order. Started December 2026. Done items move into README o
    whole. Music exists: `bin/skips LOG --day DATE` (sessions, playlists, tracks, skips).
    Plays are fetched every two hours by a launchd agent in the dotfiles
    (`spotify-recent`). Focus exists: `bin/focus --day DATE` (stretches of shell commands
-   and Claude prompts; terminal keypresses would need glasses to keep a log). Still to do:
-   the step that writes the section into the day file.
+   and Claude prompts; terminal keypresses would need glasses to keep a log).
+   `bin/day-context DATE` gathers them (`--write` puts the section into the day file,
+   ending in a marker so it is replaced in place). Still to do: running it daily, e.g.
+   from the dotfiles' launchd.
    Each source is a small tool printing its lines for one day (`TOOL --day DATE`, as
    `skips` does); the writing step only gathers them under their subsections. Sources to
    come: `### Body` from Garmin (item 9; Body Battery high and low, sleep span, stress
