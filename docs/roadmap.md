@@ -39,3 +39,11 @@ Intentions, in rough order. Started December 2026. Done items move into README o
 9. **Activity awareness**: look at the activity data there is (terminal, as `glasses` does;
    Mac and phone/tablet apps and browser; Health and Garmin) to notice long focus without
    breaks. The watch suggests breaks on stress but misses two hours of focused typing.
+10. **Diary context** (prototype): each day file in the journal gets a generated section,
+   `## Context (generated)`, with one subsection per source (`### Music`, `### Focus`,
+   later location and activity), each line one stretch of the day: local time span, what,
+   a few counts. Generated lines are kept apart from CJ's words and may be regenerated
+   whole. Music exists: `bin/skips LOG --day DATE` (sessions, playlists, tracks, skips).
+   Still to do: fetch plays several times a day (Spotify keeps only the last 50, so
+   evenings get lost; a scheduled `spotify recent`, in the dotfiles), a focus source from
+   the activity tracking (item 9), and the step that writes the section into the day file.

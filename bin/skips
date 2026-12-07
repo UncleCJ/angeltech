@@ -7,6 +7,8 @@
     skips LOG.tsv                       each play: listened_s, skipped (1/0), unlogged_s
     skips LOG.tsv --votes               per artist and per track: plays, skips, score
     skips LOG.tsv --sheet [--since D]   a Markdown sheet to write comments into, by session
+    skips LOG.tsv --day D               one line per listening session that day, for the
+                                        journal's generated context section
 
 played_at marks the end of a play (checked once against what was playing), and one account
 plays one thing at a time, so listened time is the gap since the previous play, whatever
@@ -25,7 +27,7 @@ import csv
 import json
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from itertools import groupby
 from pathlib import Path
 
@@ -40,9 +42,14 @@ def main() -> None:
     parser.add_argument("--votes", action="store_true")
     parser.add_argument("--sheet", action="store_true")
     parser.add_argument("--since", default="", help="date or time, local (2026-12-03)")
+    parser.add_argument("--day", default="", help="a local date (2026-12-06)")
     args = parser.parse_args()
     plays = mark(read(args.log), args.tolerance, args.pause)
     plays = [p for p in plays if local(p).isoformat() >= args.since]
+    if args.day:
+        plays = [p for p in plays if local(p).date().isoformat() == args.day]
+        print_day(plays, playlist_names())
+        return
     if args.votes:
         print_votes(plays)
     elif args.sheet:
@@ -118,6 +125,24 @@ def print_votes(plays: list[dict]) -> None:
             skipped[name] += play["skipped"] == "1"
         for name, n in count.most_common():
             print(f"{kind}\t{name}\t{n}\t{skipped[name]}\t{n - 2 * skipped[name]}")
+
+
+def print_day(plays: list[dict], names: dict[str, str]) -> None:
+    """Sessions from the first track's start (its end less its length) to the last end."""
+    for _, group in groupby(plays, key=lambda p: p["session"]):
+        session = list(group)
+        first = local(session[0]) - timedelta(
+            milliseconds=int(session[0]["duration_ms"])
+        )
+        last = local(session[-1])
+        label = ", ".join(context_name(c, names) for c in contexts(session))
+        counts = [f"{len(session)} track{'s' if len(session) > 1 else ''}"]
+        skips = sum(p["skipped"] == "1" for p in session)
+        gaps = sum(bool(p["unlogged_s"]) for p in session)
+        counts += [f"{skips} skipped"] * bool(skips) + [
+            f"{gaps} gap{'s' if gaps > 1 else ''}"
+        ] * bool(gaps)
+        print(f"- {first:%H:%M}–{last:%H:%M} {label}: {', '.join(counts)}")
 
 
 def print_sheet(plays: list[dict], names: dict[str, str]) -> None:
