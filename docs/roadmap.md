@@ -39,6 +39,12 @@ Intentions, in rough order. Started December 2026. Done items move into README o
 9. **Activity awareness**: look at the activity data there is (terminal, as `glasses` does;
    Mac and phone/tablet apps and browser; Health and Garmin) to notice long focus without
    breaks. The watch suggests breaks on stress but misses two hours of focused typing.
+   Sources (surveyed Dec 2026): Garmin has no personal API; community tools use the
+   unofficial `python-garminconnect` (GarminDB fetches into SQLite) and break when Garmin
+   changes its login. Garmin's account data export (a zip) gives the history without that.
+   Apple Health is stable but lacks Body Battery, HRV and stress. Weather: SMHI's open
+   point forecast (`snow1g`), no key. Shape: local files a diary can read, not an MCP
+   server that sends health data out.
 10. **Diary context** (prototype): each day file in the journal gets a generated section,
    `## Context (generated)`, with one subsection per source (`### Music`, `### Focus`,
    later location and activity), each line one stretch of the day: local time span, what,
