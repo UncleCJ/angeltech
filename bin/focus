@@ -1,0 +1,131 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Stretches of focused work in a day, from shell history and Claude prompts.
+
+    focus --day D       one line per stretch that day, for the journal's generated
+                        context section: span, folders, prompts and commands
+
+Activity is a shell command (atuin) or a prompt typed in a Claude Code session (the
+transcripts under ~/.claude/projects). A pause of --pause seconds or more starts a new
+stretch, as in the dotfiles' timefeed. Lines name only folders (the project, a worktree
+counted as its repository) and counts, never commands or prompt text.
+"""
+
+import argparse
+import json
+import subprocess
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import NamedTuple
+
+TRANSCRIPTS = Path.home() / ".claude" / "projects"
+
+
+class Event(NamedTuple):
+    at: datetime  # local, naive
+    folder: str
+    kind: str  # "prompt" or "command"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--day", required=True, help="a local date (2026-12-06)")
+    parser.add_argument("--pause", type=int, default=15 * 60)
+    args = parser.parse_args()
+    day = date.fromisoformat(args.day)
+    events = sorted(commands(day) + prompts(day))
+    for stretch in stretches(events, timedelta(seconds=args.pause)):
+        print(describe(stretch))
+
+
+def commands(day: date) -> list[Event]:
+    """The day's shell commands from atuin, in local time."""
+    after, before = day.isoformat(), (day + timedelta(days=1)).isoformat()
+    out = subprocess.run(
+        [
+            "atuin",
+            "search",
+            "--after",
+            f"{after} 00:00",
+            "--before",
+            f"{before} 00:00",
+            "--format",
+            "{time}\t{directory}",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    events = []
+    for line in out.splitlines():
+        time, _, folder = line.partition("\t")
+        events.append(Event(datetime.fromisoformat(time), project(folder), "command"))
+    return events
+
+
+def prompts(day: date) -> list[Event]:
+    """The day's typed prompts from Claude Code transcripts, in local time."""
+    start = datetime.combine(day, datetime.min.time())
+    events = []
+    for path in TRANSCRIPTS.glob("*/*.jsonl"):
+        if datetime.fromtimestamp(path.stat().st_mtime) < start:
+            continue  # not written to since the day began
+        for line in path.open():
+            record = json.loads(line)
+            if not is_typed_prompt(record):
+                continue
+            at = datetime.fromisoformat(record["timestamp"]).astimezone()
+            at = at.replace(tzinfo=None)
+            if at.date() == day:
+                events.append(Event(at, project(record.get("cwd", "")), "prompt"))
+    return events
+
+
+def is_typed_prompt(record: dict) -> bool:
+    """A user turn with text, not a tool result, a meta line or a command's output."""
+    if (
+        record.get("type") != "user"
+        or record.get("isMeta")
+        or record.get("isSidechain")
+    ):
+        return False
+    content = record.get("message", {}).get("content")
+    if isinstance(content, list):
+        texts = [b.get("text", "") for b in content if b.get("type") == "text"]
+        content = texts[0] if texts else None
+    return isinstance(content, str) and not content.lstrip().startswith("<")
+
+
+def project(folder: str) -> str:
+    """A folder as its project: the repository for a worktree, ~ for home."""
+    path = Path(folder.split("/.claude/worktrees/")[0])
+    if path == Path.home():
+        return "~"
+    return path.name or folder
+
+
+def stretches(events: list[Event], pause: timedelta) -> list[list[Event]]:
+    groups: list[list[Event]] = []
+    for event in events:
+        if not groups or event.at - groups[-1][-1].at >= pause:
+            groups.append([])
+        groups[-1].append(event)
+    return groups
+
+
+def describe(stretch: list[Event]) -> str:
+    folders = list(dict.fromkeys(e.folder for e in stretch))
+    counts = [
+        f"{n} {kind}{'s' if n > 1 else ''}"
+        for kind in ("prompt", "command")
+        if (n := sum(e.kind == kind for e in stretch))
+    ]
+    first, last = f"{stretch[0].at:%H:%M}", f"{stretch[-1].at:%H:%M}"
+    span = first if first == last else f"{first}–{last}"
+    return f"- {span} {', '.join(folders)}: {', '.join(counts)}"
+
+
+if __name__ == "__main__":
+    main()

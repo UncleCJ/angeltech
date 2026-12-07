@@ -51,7 +51,8 @@ Intentions, in rough order. Started December 2026. Done items move into README o
    a few counts. Generated lines are kept apart from CJ's words and may be regenerated
    whole. Music exists: `bin/skips LOG --day DATE` (sessions, playlists, tracks, skips).
    Plays are fetched every two hours by a launchd agent in the dotfiles
-   (`spotify-recent`). Still to do: a focus source from the activity tracking (item 9), and
+   (`spotify-recent`). Focus exists: `bin/focus --day DATE` (stretches of shell commands
+   and Claude prompts; terminal keypresses would need glasses to keep a log). Still to do:
    the step that writes the section into the day file.
    Each source is a small tool printing its lines for one day (`TOOL --day DATE`, as
    `skips` does); the writing step only gathers them under their subsections. Sources to

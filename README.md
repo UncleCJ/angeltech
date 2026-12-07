@@ -33,4 +33,5 @@ this repository holds what is specific to the work here.
 | `bin/forgotten-favourites` | Lists tracks once played often and not for years, from the scrobbles |
 | `bin/playlist-fit` | Picks random tracks that fit a length, one per artist |
 | `bin/skips` | Marks likely skips in a play log (`spotify recent`); per-artist and per-track votes; a sheet to comment on |
+| `bin/focus` | Stretches of focused work in a day, from shell history and Claude prompts, for the journal |
 | `hooks/pre-push` | Guard against pushing private commits with git |
