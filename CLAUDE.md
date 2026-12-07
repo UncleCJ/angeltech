@@ -27,11 +27,11 @@ if at all; a tool that doesn't grow out of that understanding belongs in dotfile
 
 ## Context efficiency
 
-- Always-loaded files stay short. Longer documents are read by section: list headings
-  (`grep -n '^#' FILE`) and read only the range needed.
-- Prefer a short index or summary that points to sources over copying text around.
-  Summaries are derived; the source document stays the authority.
-- Don't read the journal wholesale. Read the days or the topic a conversation is about.
+General rules (short always-loaded files, reading by section, one home per fact) are in the
+global CLAUDE.md, "Where knowledge goes". Here:
+
+- Summaries and indexes point to their source; the source document stays the authority.
+- Read the journal by day or by topic, the ones a conversation is about.
 
 ## Writing in private/
 
@@ -65,8 +65,6 @@ mention briefly what changed if it bears on the work here; otherwise let it be.
 - Personal content stays in `private/` and CLAUDE.local.md. Public files (this one, docs/,
   code) use generic examples only: no names, health details or diary content.
 - Never send private content to outside services unless CJ asks in the conversation.
-- Utilities: small, one job each, plain text in and out (CJ's global preferences apply).
-  General shell helpers and mobile capture belong in the dotfiles repository.
-  The relation: understanding grows here; it becomes small tools there, in the places
-  work happens (e.g. `pomo`, a pomodoro timer; `glasses`, a nudge to wear them).
-- Docs describe what exists; intentions go in docs/roadmap.md.
+- Understanding grows here; it becomes small tools in the dotfiles repository, where work
+  happens (e.g. `pomo`, a pomodoro timer; `glasses`, a nudge to wear them). General shell
+  helpers and mobile capture belong there too.
