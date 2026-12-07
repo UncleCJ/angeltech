@@ -11,7 +11,8 @@
     spotify fill NAME < URIS            replace the contents of one's own playlist NAME
                                         (created, private, if missing); prints its link
     spotify recent LOG.tsv              merge the last 50 plays into a play log (one row
-                                        per play, keyed by played_at; never shrinks)
+                                        per play, keyed by played_at; never shrinks);
+                                        rows without an album get it looked up
 
 PLAYLIST is an ID or an open.spotify.com link. The client ID is read from
 ~/.config/spotify/client-id; the token is kept in ~/.config/spotify/token.json
@@ -305,7 +306,18 @@ def own_playlist(name: str) -> str | None:
     return None
 
 
-PLAY_COLUMNS = ["played_at", "uri", "duration_ms", "artists", "track", "context", "artist_ids"]
+PLAY_COLUMNS = [
+    "played_at",
+    "uri",
+    "duration_ms",
+    "artists",
+    "track",
+    "context",
+    "artist_ids",
+    "album",
+    "album_id",
+    "released",
+]
 
 
 def recent(log: Path) -> None:
@@ -325,17 +337,41 @@ def recent(log: Path) -> None:
             "track": track["name"],
             "context": (item.get("context") or {}).get("uri") or "",
             "artist_ids": "; ".join(a.get("id") or "" for a in track["artists"]),
+            **album_columns(track),
         }
+    add_missing_albums(list(plays.values()))
     log.parent.mkdir(parents=True, exist_ok=True)
     rows = [plays[k] for k in sorted(plays)]
     lines = ["\t".join(PLAY_COLUMNS)]
-    lines += ["\t".join(clean(row[c]) for c in PLAY_COLUMNS) for row in rows]
+    lines += ["\t".join(clean(row.get(c, "")) for c in PLAY_COLUMNS) for row in rows]
     log.write_text("\n".join(lines) + "\n")
     print(f"{len(plays) - before} new plays, {len(plays)} in {log}", file=sys.stderr)
 
 
 def clean(value: str) -> str:
     return " ".join(str(value).split())
+
+
+def album_columns(track: dict) -> dict:
+    album = track.get("album") or {}
+    return {
+        "album": album.get("name") or "",
+        "album_id": album.get("id") or "",
+        "released": album.get("release_date") or "",
+    }
+
+
+def add_missing_albums(rows: list[dict]) -> None:
+    """Look up albums for rows logged before the log had them, one track per call
+    (the several-tracks endpoint answers 403 for this app)."""
+    found = {}
+    for row in rows:
+        if row.get("album_id"):
+            continue
+        track_id = row["uri"].rsplit(":", 1)[-1]
+        if track_id not in found:
+            found[track_id] = album_columns(call("GET", f"/tracks/{track_id}"))
+        row.update(found[track_id])
 
 
 if __name__ == "__main__":
