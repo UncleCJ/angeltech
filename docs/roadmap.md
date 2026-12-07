@@ -53,3 +53,10 @@ Intentions, in rough order. Started December 2026. Done items move into README o
    Plays are fetched every two hours by a launchd agent in the dotfiles
    (`spotify-recent`). Still to do: a focus source from the activity tracking (item 9), and
    the step that writes the section into the day file.
+   Each source is a small tool printing its lines for one day (`TOOL --day DATE`, as
+   `skips` does); the writing step only gathers them under their subsections. Sources to
+   come: `### Body` from Garmin (item 9; Body Battery high and low, sleep span, stress
+   stretches), `### Weather` from SMHI's observations (metobs, the nearest station: what
+   the day was, not the forecast), `### Places` from Google location history (stays and
+   journeys as stretches, named from a private list of places such as home, cottage and
+   office; no coordinates in the day file).
