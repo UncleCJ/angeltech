@@ -18,6 +18,11 @@
             "type": "command",
             "command": "~/.local/bin/musicfeed 2>/dev/null || true",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "~/.local/bin/timefeed 2>/dev/null || true",
+            "timeout": 5
           }
         ]
       }
