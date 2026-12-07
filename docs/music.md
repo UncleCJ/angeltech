@@ -58,8 +58,12 @@ for half a day or a car trip, short enough that chance still shapes each deck.
 - Top artists (planned rules): every artist in the top set gets a card; the most played
   tracks get extra cards, growing with the square root of plays, so winners show up more
   without crowding out the rare ones.
-- Skips count against a card: a play shorter than a minute is a weak downvote for the
-  track and its artist (`bin/skips`).
+- Skips count against a card: a play cut short (more than 10 s before its end) is a weak
+  downvote for the track and its artist (`bin/skips`). Plays under 30 s are never logged;
+  they show only as unexplained gaps between plays, which could also be pauses.
+- Comment sheets: `bin/skips --sheet --since DATE` lists the plays by session, skips and
+  gaps marked, with room after each line for CJ's comments
+  (`private/music/comments-<date>.md`); the comments then go to the deck cards.
 - Each deck gets a private card when it is built or rebuilt (`private/music/decks/<id>.md`,
   free text): intent, context, pool, weighting, times, length, plays seen, and CJ's comments
   as they come. A session can work on one deck from its card, the play log and the

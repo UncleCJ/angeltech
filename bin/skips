@@ -2,35 +2,51 @@
 # /// script
 # requires-python = ">=3.12"
 # ///
-"""Mark likely skips in a play log (from `spotify recent`). Plain TSV in and out.
+"""Mark likely skips in a play log (from `spotify recent`). Plain text in and out.
 
-    skips LOG.tsv [--under 60]          each play with listened_s and skipped (1/0)
+    skips LOG.tsv                       each play: listened_s, skipped (1/0), unlogged_s
     skips LOG.tsv --votes               per artist and per track: plays, skips, score
+    skips LOG.tsv --sheet [--since D]   a Markdown sheet to write comments into, by session
 
-played_at marks the end of a play (checked once against what was playing), so listened
-time is estimated as the gap since the previous play.
-A play counts as skipped when that gap is under --under seconds and shorter than the
-track. Gaps longer than the track (pauses, stops) count as listened. Spotify does not log
-plays under 30 s at all, so the quickest skips are invisible. A skip is a weak downvote:
-score = plays - 2 * skips, summed per track and per artist.
+played_at marks the end of a play (checked once against what was playing), and one account
+plays one thing at a time, so listened time is the gap since the previous play, whatever
+playlist or device it came from.
+- skipped: the gap is shorter than the track by more than --tolerance seconds (cut short).
+- unlogged_s: the gap is longer than the track by more than --tolerance, but under --pause
+  seconds: something unlogged played in between. Spotify does not log plays under 30 s, so
+  that is a quick skip of an unknown track, or a pause; it cannot be told which.
+- A gap of --pause seconds or more starts a new session in the sheet.
+A skip is a weak downvote: score = plays - 2 * skips, summed per track and per artist.
+Playlist names in the sheet come from docs/music.json (the playlist id in its url).
 """
 
 import argparse
 import csv
+import json
 import sys
 from collections import Counter
 from datetime import datetime
+from itertools import groupby
+from pathlib import Path
+
+PLAYLISTS = Path(__file__).resolve().parent.parent / "docs" / "music.json"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("log")
-    parser.add_argument("--under", type=int, default=60)
+    parser.add_argument("--tolerance", type=int, default=10)
+    parser.add_argument("--pause", type=int, default=900)
     parser.add_argument("--votes", action="store_true")
+    parser.add_argument("--sheet", action="store_true")
+    parser.add_argument("--since", default="", help="date or time, local (2026-12-03)")
     args = parser.parse_args()
-    plays = mark(read(args.log), args.under)
+    plays = mark(read(args.log), args.tolerance, args.pause)
+    plays = [p for p in plays if local(p).isoformat() >= args.since]
     if args.votes:
         print_votes(plays)
+    elif args.sheet:
+        print_sheet(plays, playlist_names())
     else:
         print_plays(plays)
 
@@ -40,24 +56,49 @@ def read(path: str) -> list[dict]:
         return sorted(csv.DictReader(f, delimiter="\t"), key=lambda r: r["played_at"])
 
 
-def mark(plays: list[dict], under: int) -> list[dict]:
+def mark(plays: list[dict], tolerance: int, pause: int) -> list[dict]:
+    session = 0
     for previous, play in zip([None] + plays[:-1], plays):
-        if previous is None:
-            play["listened_s"], play["skipped"] = "", "0"
-            continue
-        gap = (when(play) - when(previous)).total_seconds()
         length = int(play["duration_ms"]) / 1000
-        play["listened_s"] = str(round(min(gap, length)))
-        play["skipped"] = "1" if gap < under and gap < length else "0"
+        gap = (when(play) - when(previous)).total_seconds() if previous else None
+        if gap is None or gap >= length + pause:
+            session += 1
+            gap = None
+        play["session"] = session
+        play["replay"] = previous is not None and previous["uri"] == play["uri"]
+        play["listened_s"] = "" if gap is None else str(round(min(gap, length)))
+        play["skipped"] = "1" if gap is not None and gap < length - tolerance else "0"
+        extra = 0 if gap is None else gap - length
+        play["unlogged_s"] = str(round(extra)) if extra > tolerance else ""
     return plays
 
 
 def when(play: dict) -> datetime:
-    return datetime.fromisoformat(play["played_at"].replace("Z", "+00:00"))
+    return datetime.fromisoformat(play["played_at"])
+
+
+def local(play: dict) -> datetime:
+    return when(play).astimezone().replace(tzinfo=None)
+
+
+def playlist_names() -> dict[str, str]:
+    names = {}
+    if PLAYLISTS.exists():
+        for p in json.loads(PLAYLISTS.read_text()).get("playlists", []):
+            names[p.get("url", "").rsplit("/", 1)[-1]] = p["name"]
+    return names
 
 
 def print_plays(plays: list[dict]) -> None:
-    columns = ["played_at", "listened_s", "skipped", "artists", "track", "uri"]
+    columns = [
+        "played_at",
+        "listened_s",
+        "skipped",
+        "unlogged_s",
+        "artists",
+        "track",
+        "uri",
+    ]
     print("\t".join(columns))
     for play in plays:
         print("\t".join(play[c] for c in columns))
@@ -77,6 +118,54 @@ def print_votes(plays: list[dict]) -> None:
             skipped[name] += play["skipped"] == "1"
         for name, n in count.most_common():
             print(f"{kind}\t{name}\t{n}\t{skipped[name]}\t{n - 2 * skipped[name]}")
+
+
+def print_sheet(plays: list[dict], names: dict[str, str]) -> None:
+    print("# Plays to comment on\n")
+    print("Times are local, when a track ended. Write after any → or >, as much as")
+    print("you recall; leave the rest blank.")
+    print("Marks: **skipped** (cut short), *gap* (something under 30 s or a pause")
+    print("came before), *again* (same track twice in a row).\n")
+    for _, group in groupby(plays, key=lambda p: p["session"]):
+        session = list(group)
+        print(session_heading(session, names))
+        print("\n> \n")
+        for play in session:
+            print(sheet_line(play, names, len(contexts(session)) > 1))
+        print()
+
+
+def session_heading(session: list[dict], names: dict[str, str]) -> str:
+    first, last = local(session[0]), local(session[-1])
+    label = ", ".join(context_name(c, names) for c in contexts(session))
+    day = first.strftime("%a %-d %b")
+    span = f"{first:%H:%M}–{last:%H:%M}"
+    return f"## {day} {span}, {label} ({len(session)} track{'s' if len(session) > 1 else ''})"
+
+
+def contexts(session: list[dict]) -> list[str]:
+    return list(dict.fromkeys(p["context"] for p in session))
+
+
+def context_name(context: str, names: dict[str, str]) -> str:
+    """A playlist's name from music.json, else the kind of context (album, playlist)."""
+    kind, _, key = context.removeprefix("spotify:").partition(":")
+    return names.get(key) or (f"other {kind}" if kind else "no playlist")
+
+
+def sheet_line(play: dict, names: dict[str, str], several: bool) -> str:
+    marks = []
+    if play["unlogged_s"]:
+        marks.append(f"*gap {play['unlogged_s']} s before*")
+    if play["replay"]:
+        marks.append("*again*")
+    if play["skipped"] == "1":
+        length = round(int(play["duration_ms"]) / 1000)
+        marks.append(f"**skipped** at {play['listened_s']} of {length} s")
+    if several:
+        marks.append(f"[{context_name(play['context'], names)}]")
+    note = f" · {' · '.join(marks)}" if marks else ""
+    return f"- {local(play):%H:%M} {play['artists']} – {play['track']}{note} →"
 
 
 if __name__ == "__main__":
