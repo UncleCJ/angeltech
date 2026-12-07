@@ -60,4 +60,6 @@ Intentions, in rough order. Started December 2026. Done items move into README o
    stretches), `### Weather` from SMHI's observations (metobs, the nearest station: what
    the day was, not the forecast), `### Places` from Google location history (stays and
    journeys as stretches, named from a private list of places such as home, cottage and
-   office; no coordinates in the day file).
+   office; no coordinates in the day file). Google's server-side history is gone (deleted
+   with the 2025 move to on-device Timeline; Takeout now holds only settings), so places
+   start from the phone's Timeline once it is turned on.
