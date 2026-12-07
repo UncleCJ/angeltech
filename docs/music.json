@@ -13,7 +13,7 @@
     "artist_aliases": {"@type":"@json"}
   },
   "schema_version": 3,
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "about": "Public listening profile. Playlist URLs are stable; history and prepared picks stay private.",
   "playlist_write_default": "read-only",
   "default_playlist_minutes": 240,
@@ -22,6 +22,7 @@
     {"id":"work-mix","type":"schema:MusicPlaylist","name":"Work mix","for":"focused work, calm blocks","url":"https://open.spotify.com/playlist/2sjtp53vae5QDooB7mvaLz","target_minutes":90},
     {"id":"break","type":"schema:MusicPlaylist","name":"Break","for":"a few minutes of forgotten favourites","url":"https://open.spotify.com/playlist/0hrqFJ2CRb4iqx88BU7PE0","write_policy":"generated"},
     {"id":"calm-afternoon","type":"schema:MusicPlaylist","name":"Calm afternoon","for":"shared room, on shuffle","url":"https://open.spotify.com/playlist/1pNhCrTFN3wBcHNjqvw5o2","shuffle":true},
+    {"id":"afternoon-2026-12-07","type":"schema:MusicPlaylist","name":"Afternoon 2026-12-07","for":"shared room, long stretches","url":"https://open.spotify.com/playlist/5TrVNFii3LeLyIv2Kbidly","target_minutes":480,"shuffle":true},
     {"id":"estonia","type":"schema:MusicPlaylist","name":"Estonia","for":"Estonian favourites","url":"https://open.spotify.com/playlist/2JUOcG3LNPl7pUOelfUpTI","curation_years":[2007,2010]},
     {"id":"sacreligious","type":"schema:MusicPlaylist","name":"Sacreligious","for":"fun mood music","url":"https://open.spotify.com/playlist/6MZ75y6tNtboTicz2lDhRC"},
     {"id":"rebellious","type":"schema:MusicPlaylist","name":"Rebellious","for":"fun mood music","url":"https://open.spotify.com/playlist/3AKHXdmtnNQosSMSzq6js0"},
@@ -30,7 +31,7 @@
   "modes": [
     {"id":"focus","label":"Focus · 90 min","playlist":"work-mix"},
     {"id":"break","label":"Five-minute break","playlist":"break","recipe":"forgotten-5"},
-    {"id":"shared-room","label":"Shared room","playlist":"calm-afternoon"},
+    {"id":"shared-room","label":"Shared room","playlist":"afternoon-2026-12-07"},
     {"id":"estonia","label":"Estonian favourites","playlist":"estonia"},
     {"id":"wordplay","label":"One step sideways: wordplay","recipe":"wordplay-neighbours"}
   ],
