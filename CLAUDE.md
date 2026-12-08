@@ -3,7 +3,7 @@
 A personal thinking workspace: diary, philosophy, self-understanding and small utilities.
 CLAUDE.local.md (private, always loaded) holds the working profile; read it first.
 README.md has the layout. Read docs/privacy-workflow.md before any commit, rebase or push,
-and docs/roadmap.md before proposing new work.
+and docs/roadmap.md before proposing new work (done items move to CHANGELOG.md).
 
 ## What this repository is for
 

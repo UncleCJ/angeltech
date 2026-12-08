@@ -17,6 +17,7 @@ this repository holds what is specific to the work here.
 | Path | What |
 | --- | --- |
 | `CLAUDE.md` | How Claude works here (always loaded, kept short) |
+| `CHANGELOG.md` | What the workspace gained and when (public parts; plans in `docs/roadmap.md`) |
 | `CLAUDE.local.md` | Private: a short working profile (always loaded) |
 | `private/health/` | Private: background documents, e.g. a care anamnesis (PDF + sectioned Markdown) |
 | `private/journal/YYYY/YYYY-MM-DD.md` | Private: diary, one file per day |
@@ -36,4 +37,8 @@ this repository holds what is specific to the work here.
 | `bin/focus` | Stretches of focused work in a day, from shell history and Claude prompts, for the journal |
 | `bin/day-context` | Gathers a day's context lines (music, focus) into the journal's generated section |
 | `bin/blogger-archive` | Turns a Blogger export (Takeout `feed.atom`) into one Markdown file per post, with an index |
+| `bin/music-bake.py` | Reviews listening-history picks and emits Shortcut packs for the phone |
+| `bin/focus` | Stretches of focused work (shell commands, Claude prompts) for a day |
+| `bin/day-context` | Gathers a day's generated context lines into the journal day file |
+| `bin/blogger-archive` | A Blogger export as one Markdown file per post |
 | `hooks/pre-push` | Guard against pushing private commits with git |
