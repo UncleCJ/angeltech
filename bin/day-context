@@ -25,6 +25,7 @@ END = "<!-- end of generated context -->"
 # Subsection and the command that prints its lines; {day} and {root} are filled in.
 SOURCES = [
     ("Music", ["{root}/bin/skips", "{root}/private/music/plays.tsv", "--day", "{day}"]),
+    ("Body", ["{root}/bin/body", "--day", "{day}", "--garmin", "{root}/private/health/garmin"]),
     ("Focus", ["{root}/bin/focus", "--day", "{day}"]),
 ]
 

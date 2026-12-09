@@ -1,0 +1,151 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""A day's sleep, Body Battery, stress and activity, from a Garmin account export.
+
+    body --day 2026-12-06 [--garmin DIR]
+
+Reads every export zip in DIR (default private/health/garmin) straight from the zip:
+the daily summaries (UDSFile), the night that ended that morning (sleepData) and the
+recorded activities (summarizedActivities). Prints one Markdown line per kind; nothing
+when the export has no record of the day. Garmin's GMT timestamps are shown in Swedish
+local time.
+"""
+
+import argparse
+import json
+import re
+import zipfile
+from collections.abc import Iterator
+from datetime import UTC, date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+LOCAL = ZoneInfo("Europe/Stockholm")
+# Daily files cover a date range named in the file: UDSFile_2026-08-30_2026-12-08.json
+RANGE = re.compile(r"(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--day", required=True, help="a local date (2026-12-06)")
+    parser.add_argument("--garmin", type=Path, default=ROOT / "private/health/garmin")
+    args = parser.parse_args()
+    day = date.fromisoformat(args.day)
+    zips = sorted(args.garmin.glob("*.zip"))
+    summary = first(records(zips, "UDSFile", day), day)
+    night = first(records(zips, "sleepData", day), day)
+    lines = []
+    if night:
+        lines.append(sleep_line(night))
+    if summary:
+        lines += [battery_line(summary), stress_line(summary), activity_line(summary)]
+    lines += [activity(a) for a in activities(zips, day)]
+    print("\n".join(f"- {line}" for line in lines if line))
+
+
+def records(zips: list[Path], kind: str, day: date) -> Iterator[dict]:
+    """The records of every file of this kind whose date range holds the day."""
+    for path in zips:
+        with zipfile.ZipFile(path) as z:
+            for name in z.namelist():
+                found = RANGE.search(name)
+                if kind in name and found and found[1] <= str(day) <= found[2]:
+                    yield from json.loads(z.read(name))
+
+
+def first(items: Iterator[dict], day: date) -> dict | None:
+    return next((r for r in items if r.get("calendarDate") == str(day)), None)
+
+
+def activities(zips: list[Path], day: date) -> list[dict]:
+    found = []
+    for path in zips:
+        with zipfile.ZipFile(path) as z:
+            for name in z.namelist():
+                if name.endswith("summarizedActivities.json"):
+                    for export in json.loads(z.read(name)):
+                        found += export.get("summarizedActivitiesExport", [])
+    return sorted(
+        (a for a in found if wall(a["startTimeLocal"]).date() == day),
+        key=lambda a: a["startTimeLocal"],
+    )
+
+
+def sleep_line(night: dict) -> str:
+    start, end = (local(night[f"sleep{e}TimestampGMT"]) for e in ("Start", "End"))
+    asleep = sum(night.get(f"{k}SleepSeconds") or 0 for k in ("deep", "light", "rem"))
+    parts = [
+        f"Sleep {start:%H:%M}–{end:%H:%M}: {hours(asleep)} asleep",
+        f"deep {hours(night.get('deepSleepSeconds') or 0)}",
+        f"REM {hours(night.get('remSleepSeconds') or 0)}",
+        f"awake {hours(night.get('awakeSleepSeconds') or 0)}",
+    ]
+    score = (night.get("sleepScores") or {}).get("overallScore")
+    if score is not None:
+        parts.append(f"score {score}")
+    return ", ".join(parts)
+
+
+def battery_line(summary: dict) -> str:
+    battery = summary.get("bodyBattery") or {}
+    stats = {s["bodyBatteryStatType"]: s["statsValue"] for s in battery.get("bodyBatteryStatList", [])}
+    if not stats:
+        return ""
+    parts = []
+    if "SLEEPEND" in stats:
+        parts.append(f"{stats['SLEEPEND']} on waking")
+    parts.append(f"high {stats.get('HIGHEST')}, low {stats.get('LOWEST')}")
+    if "ENDOFDAY" in stats:
+        parts.append(f"{stats['ENDOFDAY']} at day's end")
+    parts.append(f"+{battery.get('chargedValue', 0)} / −{battery.get('drainedValue', 0)}")
+    return "Body Battery " + ", ".join(parts)
+
+
+def stress_line(summary: dict) -> str:
+    kinds = {a["type"]: a for a in (summary.get("allDayStress") or {}).get("aggregatorList", [])}
+    awake, asleep = kinds.get("AWAKE"), kinds.get("ASLEEP")
+    if not awake:
+        return ""
+    line = f"Stress awake avg {awake['averageStressLevel']} (max {awake['maxStressLevel']})"
+    if asleep and asleep["averageStressLevel"] >= 0:  # negative: no reading
+        line += f", asleep avg {asleep['averageStressLevel']}"
+    return line
+
+
+def activity_line(summary: dict) -> str:
+    moderate = summary.get("moderateIntensityMinutes") or 0
+    vigorous = summary.get("vigorousIntensityMinutes") or 0
+    parts = [f"{summary.get('totalSteps') or 0:,} steps".replace(",", " ")]
+    parts.append(f"{moderate + 2 * vigorous} intensity minutes")
+    if summary.get("restingHeartRate"):
+        parts.append(f"resting HR {summary['restingHeartRate']}")
+    return ", ".join(parts)
+
+
+def activity(a: dict) -> str:
+    line = f"{wall(a['startTimeLocal']):%H:%M} {a.get('name') or a['activityType']}"
+    line += f", {hours(a['duration'] / 1000)}"
+    if a.get("distance"):
+        line += f", {a['distance'] / 100_000:.1f} km"
+    return line
+
+
+def local(gmt: str) -> datetime:
+    return datetime.fromisoformat(gmt).replace(tzinfo=UTC).astimezone(LOCAL)
+
+
+def wall(epoch_ms: float) -> datetime:
+    """Garmin's startTimeLocal: local wall-clock time stored as if it were UTC."""
+    return datetime.fromtimestamp(epoch_ms / 1000, UTC).replace(tzinfo=None)
+
+
+def hours(seconds: float) -> str:
+    minutes = round(seconds / 60)
+    return f"{minutes // 60} h {minutes % 60:02d}" if minutes >= 60 else f"{minutes} min"
+
+
+if __name__ == "__main__":
+    main()
