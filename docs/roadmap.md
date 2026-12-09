@@ -37,14 +37,13 @@ Intentions, in rough order. Started December 2026. Done items move to
    Apple Health is stable but lacks Body Battery, HRV and stress. Weather: SMHI's open
    point forecast (`snow1g`), no key. Shape: local files a diary can read, not an MCP
    server that sends health data out.
-10. **Diary context**: the prototype (`bin/day-context`, with music and focus) exists. Each
+10. **Diary context**: the prototype (`bin/day-context`, with music, body and focus) exists. Each
    line is one stretch of the day: local time span, what, a few counts. Still to do: running
    it daily, e.g. from the dotfiles' launchd; terminal keypresses in focus, which would need
    glasses to keep a log.
    Each source is a small tool printing its lines for one day (`TOOL --day DATE`, as
    `skips` does); the writing step only gathers them under their subsections. Sources to
-   come: `### Body` from Garmin (item 9; Body Battery high and low, sleep span, stress
-   stretches), `### Weather` from SMHI's observations (metobs, the nearest station: what
+   come: `### Weather` from SMHI's observations (metobs, the nearest station: what
    the day was, not the forecast), `### Places` from Google location history (stays and
    journeys as stretches, named from a private list of places such as home, cottage and
    office; no coordinates in the day file). Google's server-side history is gone (deleted

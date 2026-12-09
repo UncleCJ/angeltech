@@ -5,6 +5,13 @@ under the part rather than listed again. Public parts only: what changes in `pri
 recorded here. The commit log has the detail (`git log -i --grep NAME`); plans are in
 [docs/roadmap.md](docs/roadmap.md).
 
+## 2026-12-09
+
+- **Diary context**: a Body source, **`body --day`**, reads Garmin's account export zip
+  straight: the night that ended that morning (span, deep, REM, awake, sleep score), Body
+  Battery (on waking, high, low, day's end, charged and drained), awake and asleep stress,
+  steps, intensity minutes and resting heart rate, and the recorded activities.
+
 ## 2026-12-07
 
 - **Diary context** (prototype): `bin/day-context DATE` gathers a day's generated context lines

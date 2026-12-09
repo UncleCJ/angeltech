@@ -35,10 +35,8 @@ this repository holds what is specific to the work here.
 | `bin/playlist-fit` | Picks random tracks that fit a length, one per artist |
 | `bin/skips` | Marks likely skips in a play log (`spotify recent`); per-artist and per-track votes; a sheet to comment on |
 | `bin/focus` | Stretches of focused work in a day, from shell history and Claude prompts, for the journal |
-| `bin/day-context` | Gathers a day's context lines (music, focus) into the journal's generated section |
+| `bin/body` | A day's sleep, Body Battery, stress and activity, from the Garmin export zip |
+| `bin/day-context` | Gathers a day's context lines (music, body, focus) into the journal's generated section |
 | `bin/blogger-archive` | Turns a Blogger export (Takeout `feed.atom`) into one Markdown file per post, with an index |
 | `bin/music-bake.py` | Reviews listening-history picks and emits Shortcut packs for the phone |
-| `bin/focus` | Stretches of focused work (shell commands, Claude prompts) for a day |
-| `bin/day-context` | Gathers a day's generated context lines into the journal day file |
-| `bin/blogger-archive` | A Blogger export as one Markdown file per post |
 | `hooks/pre-push` | Guard against pushing private commits with git |
