@@ -36,7 +36,9 @@ global CLAUDE.md, "Where knowledge goes". Here:
 ## Writing in private/
 
 - Journal: `private/journal/YYYY/YYYY-MM-DD.md`, one file per day, appended to. Write
-  CJ's words as given; mark anything Claude adds (summary, question) as such.
+  CJ's words as given; mark anything Claude adds (summary, question) as such. The day's
+  `## Context (generated)` section (music, body, focus) comes from `bin/day-context DATE
+  --write`; regenerate it rather than edit it by hand.
 - Notes: `private/notes/<topic>.md`, one topic per file, in plain Markdown.
 - Language follows CJ: Swedish or English, as written.
 - Ask before editing or deleting existing private text. Never rewrite it to tidy it.
